@@ -1,0 +1,681 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings | Bisuness Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#080d18;
+    color:#fff;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.header h1{
+    font-size:26px;
+}
+
+.header span{
+    color:#22d3ee;
+}
+
+.back{
+    color:#22d3ee;
+    text-decoration:none;
+    border:1px solid #22d3ee;
+    padding:10px 15px;
+    border-radius:9px;
+}
+
+.card{
+    background:#111b2e;
+    border:1px solid #263750;
+    border-radius:15px;
+    padding:22px;
+    margin-bottom:20px;
+    animation:show .4s ease;
+}
+
+@keyframes show{
+    from{opacity:0;transform:translateY(12px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.card h2{
+    color:#22d3ee;
+    font-size:19px;
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    margin:13px 0 7px;
+    color:#cbd5e1;
+    font-size:14px;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:13px;
+    background:#080d18;
+    color:white;
+    border:1px solid #334155;
+    border-radius:9px;
+    outline:none;
+    font-size:14px;
+}
+
+input:focus,select:focus,textarea:focus{
+    border-color:#22d3ee;
+}
+
+textarea{
+    resize:vertical;
+    min-height:80px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.btn{
+    padding:12px 18px;
+    border:0;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:12px;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.1);
+}
+
+.primary{
+    background:#06b6d4;
+    color:#001018;
+}
+
+.secondary{
+    background:#26364e;
+    color:white;
+}
+
+.success{
+    background:#16a34a;
+    color:white;
+}
+
+.danger{
+    background:#dc2626;
+    color:white;
+}
+
+.setting-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    padding:15px 0;
+    border-bottom:1px solid #263750;
+}
+
+.setting-row:last-child{
+    border-bottom:0;
+}
+
+.setting-row p{
+    font-size:14px;
+    color:#cbd5e1;
+    margin-top:5px;
+}
+
+.setting-row input[type="checkbox"]{
+    width:22px;
+    height:22px;
+    accent-color:#06b6d4;
+}
+
+.actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.status{
+    color:#4ade80;
+    margin-top:12px;
+    font-size:13px;
+}
+
+.note{
+    color:#94a3b8;
+    font-size:12px;
+    line-height:1.5;
+    margin-top:10px;
+}
+
+@media(max-width:500px){
+    body{padding:12px}
+    .card{padding:16px}
+    .header h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>⚙️ <span>Settings</span></h1>
+        <a href="dashboard.html" class="back">← Dashboard</a>
+    </div>
+
+    <!-- PROFILE SETTINGS -->
+    <div class="card">
+
+        <h2>👤 Profile Settings</h2>
+
+        <div class="grid">
+
+            <div>
+                <label>Your Name</label>
+                <input id="profileName" placeholder="Enter your name">
+            </div>
+
+            <div>
+                <label>Email Address</label>
+                <input id="profileEmail" type="email" placeholder="Enter email">
+            </div>
+
+            <div>
+                <label>Phone Number</label>
+                <input id="profilePhone" type="tel" placeholder="Enter phone">
+            </div>
+
+            <div>
+                <label>Job Position</label>
+                <input id="profilePosition" placeholder="Business Owner">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BUSINESS INFORMATION -->
+    <div class="card">
+
+        <h2>🏢 Business Information</h2>
+
+        <label>Business Name</label>
+        <input id="businessName" placeholder="Bisuness Hub">
+
+        <label>Business Email</label>
+        <input id="businessEmail" type="email" placeholder="business@example.com">
+
+        <label>Business Phone</label>
+        <input id="businessPhone" placeholder="Business contact number">
+
+        <label>Business Address</label>
+        <textarea id="businessAddress" placeholder="Enter business address"></textarea>
+
+        <label>Business Description</label>
+        <textarea id="businessDescription" placeholder="About your business"></textarea>
+
+    </div>
+
+
+    <!-- GENERAL SETTINGS -->
+    <div class="card">
+
+        <h2>🌐 General Settings</h2>
+
+        <div class="grid">
+
+            <div>
+                <label>Currency</label>
+                <select id="currency">
+                    <option value="LKR">Sri Lankan Rupee (LKR)</option>
+                    <option value="USD">US Dollar (USD)</option>
+                    <option value="INR">Indian Rupee (INR)</option>
+                    <option value="AED">UAE Dirham (AED)</option>
+                    <option value="SAR">Saudi Riyal (SAR)</option>
+                    <option value="GBP">British Pound (GBP)</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Language</label>
+                <select id="language">
+                    <option value="en">English</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="si">සිංහල</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Theme</label>
+                <select id="theme">
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Date Format</label>
+                <select id="dateFormat">
+                    <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                    <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                    <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                </select>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NOTIFICATION SETTINGS -->
+    <div class="card">
+
+        <h2>🔔 Notification Settings</h2>
+
+        <div class="setting-row">
+            <div>
+                <strong>Order Notifications</strong>
+                <p>Enable order notification preference.</p>
+            </div>
+            <input type="checkbox" id="orderNotify">
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <strong>Stock Notifications</strong>
+                <p>Enable low stock notification preference.</p>
+            </div>
+            <input type="checkbox" id="stockNotify">
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <strong>Payment Notifications</strong>
+                <p>Enable payment notification preference.</p>
+            </div>
+            <input type="checkbox" id="paymentNotify">
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <strong>Marketing Notifications</strong>
+                <p>Enable promotional notification preference.</p>
+            </div>
+            <input type="checkbox" id="marketingNotify">
+        </div>
+
+    </div>
+
+
+    <!-- BACKUP -->
+    <div class="card">
+
+        <h2>💾 Data Backup & Restore</h2>
+
+        <p class="note">
+            Export Bisuness Hub LocalStorage data as a JSON backup file.
+        </p>
+
+        <div class="actions">
+
+            <button class="btn success" onclick="backupData()">
+                ⬇ Download Backup
+            </button>
+
+            <button class="btn secondary" onclick="document.getElementById('restoreFile').click()">
+                ⬆ Restore Backup
+            </button>
+
+            <input
+                type="file"
+                id="restoreFile"
+                accept=".json,application/json"
+                hidden
+                onchange="restoreData(event)"
+            >
+
+        </div>
+
+        <p class="note">
+            Restore will replace existing LocalStorage keys contained in the backup.
+            Download a backup before restoring.
+        </p>
+
+    </div>
+
+
+    <!-- SAVE -->
+    <div class="card">
+
+        <h2>💾 Save Settings</h2>
+
+        <button class="btn primary" onclick="saveSettings()">
+            Save All Settings
+        </button>
+
+        <button class="btn secondary" onclick="loadSettings()">
+            Reset Form
+        </button>
+
+        <p class="status" id="saveStatus"></p>
+
+    </div>
+
+
+    <!-- DANGER ZONE -->
+    <div class="card">
+
+        <h2 style="color:#f87171;">⚠️ Danger Zone</h2>
+
+        <p class="note">
+            This action deletes all Bisuness Hub data stored in this browser.
+            Export a backup before proceeding.
+        </p>
+
+        <button class="btn danger" onclick="clearBusinessData()">
+            Delete All Business Data
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="language.js"></script>
+
+<script>
+
+// SETTINGS STORAGE KEY
+const SETTINGS_KEY = "bisuness_hub_settings";
+
+
+// GET FORM DATA
+function getFormSettings(){
+
+    return {
+
+        profileName: profileName.value,
+        profileEmail: profileEmail.value,
+        profilePhone: profilePhone.value,
+        profilePosition: profilePosition.value,
+
+        businessName: businessName.value,
+        businessEmail: businessEmail.value,
+        businessPhone: businessPhone.value,
+        businessAddress: businessAddress.value,
+        businessDescription: businessDescription.value,
+
+        currency: currency.value,
+        language: language.value,
+        theme: theme.value,
+        dateFormat: dateFormat.value,
+
+        orderNotify: orderNotify.checked,
+        stockNotify: stockNotify.checked,
+        paymentNotify: paymentNotify.checked,
+        marketingNotify: marketingNotify.checked
+
+    };
+
+}
+
+
+// SAVE SETTINGS
+function saveSettings(){
+
+    const data = getFormSettings();
+
+    localStorage.setItem(
+        SETTINGS_KEY,
+        JSON.stringify(data)
+    );
+
+    // Save language preference
+    localStorage.setItem(
+        "bisuness_hub_language",
+        data.language
+    );
+
+    applyTheme(data.theme);
+
+    document.getElementById("saveStatus").innerText =
+        "✅ Settings saved successfully!";
+
+}
+
+
+// LOAD SETTINGS
+function loadSettings(){
+
+    const saved = localStorage.getItem(SETTINGS_KEY);
+
+    if(!saved){
+        return;
+    }
+
+    const data = JSON.parse(saved);
+
+    Object.keys(data).forEach(key => {
+
+        const element = document.getElementById(key);
+
+        if(!element) return;
+
+        if(element.type === "checkbox"){
+            element.checked = data[key];
+        }else{
+            element.value = data[key];
+        }
+
+    });
+
+    applyTheme(data.theme || "dark");
+
+}
+
+
+// APPLY THEME
+function applyTheme(theme){
+
+    if(theme === "light"){
+
+        document.body.style.background = "#f1f5f9";
+        document.body.style.color = "#0f172a";
+
+        document.querySelectorAll(".card").forEach(card => {
+            card.style.background = "#ffffff";
+            card.style.borderColor = "#cbd5e1";
+        });
+
+    }else{
+
+        document.body.style.background = "#080d18";
+        document.body.style.color = "#ffffff";
+
+        document.querySelectorAll(".card").forEach(card => {
+            card.style.background = "#111b2e";
+            card.style.borderColor = "#263750";
+        });
+
+    }
+
+}
+
+
+// DOWNLOAD BACKUP
+function backupData(){
+
+    const backup = {};
+
+    for(let i = 0; i < localStorage.length; i++){
+
+        const key = localStorage.key(i);
+
+        if(key.startsWith("bisuness_hub_")){
+            backup[key] = localStorage.getItem(key);
+        }
+
+    }
+
+    const blob = new Blob(
+        [JSON.stringify(backup,null,2)],
+        {type:"application/json"}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "bisuness-hub-backup-" +
+        new Date().toISOString().slice(0,10) + ".json";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+// RESTORE BACKUP
+function restoreData(event){
+
+    const file = event.target.files[0];
+
+    if(!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+
+        try{
+
+            const data = JSON.parse(e.target.result);
+
+            if(
+                !data ||
+                typeof data !== "object" ||
+                Array.isArray(data)
+            ){
+                throw new Error("Invalid backup");
+            }
+
+            const keys = Object.keys(data);
+
+            if(!keys.length || !keys.every(key =>
+                key.startsWith("bisuness_hub_") &&
+                typeof data[key] === "string"
+            )){
+                throw new Error("Invalid backup format");
+            }
+
+            if(!confirm(
+                "Restore backup? Existing matching data will be replaced."
+            )){
+                event.target.value = "";
+                return;
+            }
+
+            keys.forEach(key => {
+                localStorage.setItem(key,data[key]);
+            });
+
+            alert("Backup restored successfully!");
+
+            location.reload();
+
+        }catch(error){
+
+            alert("Invalid backup file!");
+
+        }
+
+    };
+
+    reader.readAsText(file);
+
+    event.target.value = "";
+
+}
+
+
+// CLEAR BUSINESS DATA
+function clearBusinessData(){
+
+    const confirmDelete = confirm(
+        "WARNING! This will permanently delete all Bisuness Hub data in this browser. Continue?"
+    );
+
+    if(!confirmDelete) return;
+
+    const secondConfirm = confirm(
+        "Are you sure? Have you downloaded a backup?"
+    );
+
+    if(!secondConfirm) return;
+
+    const keys = [];
+
+    for(let i = 0; i < localStorage.length; i++){
+
+        const key = localStorage.key(i);
+
+        if(key.startsWith("bisuness_hub_")){
+            keys.push(key);
+        }
+
+    }
+
+    keys.forEach(key => localStorage.removeItem(key));
+
+    alert("Bisuness Hub data cleared.");
+
+    location.reload();
+
+}
+
+
+// INITIAL LOAD
+loadSettings();
+
+</script>
+
+</body>
+</html>

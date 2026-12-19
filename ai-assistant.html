@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Business Assistant | Bisuness Hub</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#070b14;--panel:#101827;--border:#263449;
+--cyan:#22d3ee;--blue:#2563eb;--text:#f1f5f9;
+--muted:#94a3b8;--green:#34d399;
+}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding:18px}
+.container{max-width:1100px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:24px}h1 span{color:var(--cyan)}
+.subtitle{color:var(--muted);font-size:13px;margin-top:7px}
+button{border:0;padding:11px 14px;border-radius:9px;cursor:pointer;font-weight:bold}
+.primary{background:linear-gradient(120deg,var(--blue),var(--cyan));color:white}
+.secondary{background:#263449;color:white}
+.danger{background:#7f1d2d;color:white}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:17px}
+.panel h2{font-size:16px;margin-bottom:15px}
+.quick-btn{
+display:block;width:100%;text-align:left;margin-bottom:9px;
+background:#14243a;color:#dbeafe;padding:13px;border:1px solid #263449;
+border-radius:9px;font-size:13px;
+}
+.quick-btn:hover{border-color:var(--cyan)}
+.info{font-size:12px;color:var(--muted);line-height:1.7;margin-top:15px}
+.chat-panel{height:calc(100vh - 145px);min-height:520px;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.chat-header{padding:17px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(130deg,var(--blue),var(--cyan));font-size:22px}
+.chat-header p{font-size:12px;color:var(--green);margin-top:5px}
+.chat-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+.message{max-width:88%;padding:13px 15px;border-radius:13px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{background:#17243a;border:1px solid var(--border);align-self:flex-start}
+.user{background:linear-gradient(120deg,#1d4ed8,#087caa);align-self:flex-end}
+.message small{display:block;font-size:10px;color:#b6c8df;margin-top:7px}
+.chat-input{padding:14px;border-top:1px solid var(--border);display:flex;gap:9px;background:#0c1422}
+.chat-input textarea{flex:1;resize:none;height:46px;max-height:110px;padding:13px;background:#17243a;border:1px solid var(--border);border-radius:10px;color:white;outline:none;font-family:inherit}
+.chat-input textarea:focus{border-color:var(--cyan)}
+.chat-input button{min-width:65px}
+.typing{color:var(--muted);font-size:12px;padding:0 18px 10px}
+@media(max-width:750px){
+body{padding:11px}
+.layout{grid-template-columns:1fr}
+.sidebar{order:2}
+.chat-panel{height:65vh;min-height:440px}
+header h1{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<div>
+<h1>AI Business <span>Assistant</span></h1>
+<p class="subtitle">Your smart business helper – Tamil & English</p>
+</div>
+<button class="secondary" onclick="location.href='dashboard.html'">← Dashboard</button>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+<section class="panel">
+<h2>⚡ Quick Questions</h2>
+<button class="quick-btn" onclick="quickAsk('Give me 5 online business ideas.')">💡 Business Ideas</button>
+<button class="quick-btn" onclick="quickAsk('How can I increase my sales?')">📈 Increase Sales</button>
+<button class="quick-btn" onclick="quickAsk('How do I calculate profit and loss?')">💰 Profit & Loss</button>
+<button class="quick-btn" onclick="quickAsk('Give me expense saving tips.')">📉 Save Expenses</button>
+<button class="quick-btn" onclick="quickAsk('How can I grow my small business?')">🚀 Business Growth</button>
+<button class="quick-btn" onclick="quickAsk('எனக்கு ஒரு Online Business Idea சொல்லு.')">🌐 Tamil Business Ideas</button>
+<button class="quick-btn" onclick="quickAsk('Give me a marketing plan for my business.')">📢 Marketing Plan</button>
+<button class="quick-btn" onclick="quickAsk('Show my saved business sales and expenses.')">📊 My Business Data</button>
+</section>
+
+<section class="panel" style="margin-top:15px">
+<h2>Chat Settings</h2>
+<button class="secondary" style="width:100%" onclick="clearChat()">🗑 Clear Chat</button>
+<p class="info">
+Assistant Mode: Demo<br>
+Languages: Tamil / English<br>
+Storage: Local Browser<br><br>
+Real AI connection can be added later using a secure backend API.
+</p>
+</section>
+</aside>
+
+<main class="panel chat-panel">
+<div class="chat-header">
+<div class="avatar">🤖</div>
+<div>
+<strong>Bisuness AI</strong>
+<p>● Assistant Ready</p>
+</div>
+</div>
+
+<div class="chat-body" id="chatBody">
+<div class="message bot">வணக்கம்! 👋 நான் உங்களுடைய Bisuness Hub Business Assistant.
+
+உங்கள் Business Ideas, Sales, Profit, Expenses மற்றும் Marketing தொடர்பாக உதவ முடியும்.
+
+Hello! How can I help your business today?</div>
+</div>
+
+<div class="typing" id="typing" style="display:none">Assistant is thinking...</div>
+
+<div class="chat-input">
+<textarea id="userInput" placeholder="Type your question..."></textarea>
+<button class="primary" onclick="sendMessage()">Send</button>
+</div>
+</main>
+
+</div>
+</div>
+
+<script>
+const CHAT_KEY="bisuness_hub_ai_chat";
+
+let chatHistory=[];
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+function saveChat(){
+localStorage.setItem(CHAT_KEY,JSON.stringify(chatHistory));
+}
+
+function loadChat(){
+try{
+const saved=JSON.parse(localStorage.getItem(CHAT_KEY)||"[]");
+if(Array.isArray(saved))chatHistory=saved;
+}catch(e){chatHistory=[]}
+
+if(chatHistory.length){
+document.getElementById("chatBody").innerHTML="";
+chatHistory.forEach(m=>addMessage(m.text,m.role,false));
+}
+}
+
+function addMessage(text,role,save=true){
+const body=document.getElementById("chatBody");
+const div=document.createElement("div");
+div.className="message "+(role==="user"?"user":"bot");
+
+const content=document.createElement("div");
+content.textContent=text;
+div.appendChild(content);
+
+const time=document.createElement("small");
+time.textContent=new Date().toLocaleTimeString([],{
+hour:"2-digit",minute:"2-digit"
+});
+div.appendChild(time);
+
+body.appendChild(div);
+body.scrollTop=body.scrollHeight;
+
+if(save){
+chatHistory.push({text,role});
+saveChat();
+}
+}
+
+function quickAsk(text){
+document.getElementById("userInput").value=text;
+sendMessage();
+}
+
+function getBusinessData(){
+function read(key){
+try{
+const value=JSON.parse(localStorage.getItem(key)||"[]");
+return Array.isArray(value)?value:[];
+}catch(e){return []}
+}
+
+const orders=read("bisuness_hub_orders");
+const expenses=read("bisuness_hub_expenses");
+const products=read("bisuness_hub_products");
+
+const revenue=orders.reduce((s,o)=>{
+const n=Number(o.total??o.totalAmount??o.grandTotal??o.amount??o.price??0);
+return s+(Number.isFinite(n)?n:0);
+},0);
+
+const expenseTotal=expenses.reduce((s,e)=>{
+const n=Number(e.amount||0);
+return s+(Number.isFinite(n)?n:0);
+},0);
+
+return {
+orders:orders.length,
+expenses:expenses.length,
+products:products.length,
+revenue,
+expenseTotal,
+profit:revenue-expenseTotal
+};
+}
+
+function replyTo(question){
+const q=question.toLowerCase();
+const data=getBusinessData();
+
+if(q.includes("business data")||q.includes("my sales")||q.includes("என் business")||q.includes("என்னுடைய business")){
+return `📊 உங்கள் Browser-ல் சேமிக்கப்பட்ட Business Data:
+
+📦 Orders: ${data.orders}
+🛍 Products: ${data.products}
+💸 Expense Records: ${data.expenses}
+
+💰 Recorded Revenue: ${money(data.revenue)}
+📉 Recorded Expenses: ${money(data.expenseTotal)}
+${data.profit>=0?"📈":"📉"} Estimated Difference: ${money(data.profit)}
+
+குறிப்பு: உங்கள் Orders மற்றும் Expenses Storage Key சரியாக இருந்தால் மட்டுமே இந்த Data கிடைக்கும்.`;
+}
+
+if(q.includes("profit")||q.includes("loss")||q.includes("லாபம்")){
+return `💰 Profit Calculation:
+
+Profit = Revenue - Expenses
+
+Example:
+Revenue = Rs. 50,000
+Expenses = Rs. 20,000
+Profit = Rs. 30,000
+
+உங்கள் தற்போதைய சேமிக்கப்பட்ட கணக்கு:
+Revenue: ${money(data.revenue)}
+Expenses: ${money(data.expenseTotal)}
+Estimated Difference: ${money(data.profit)}
+
+இது எளிய கணக்கீடு மட்டுமே.`;
+}
+
+if(q.includes("idea")||q.includes("business idea")||q.includes("வணிக")||q.includes("online business")){
+return `💡 5 Online Business Ideas:
+
+1. Website Development
+2. Graphic Design Services
+3. Social Media Management
+4. Online IT Classes
+5. Website Data Entry Services
+
+🚀 Start செய்வதற்கு:
+• ஒரு Service தேர்வு செய்.
+• Demo Work உருவாக்கு.
+• WhatsApp Business மூலம் Promote செய்.
+• முதல் Customer-க்கு நல்ல Service கொடு.
+
+சிறிய முதலீட்டில் ஆரம்பிக்கலாம்.`;
+}
+
+if(q.includes("sales")||q.includes("marketing")||q.includes("விற்பனை")){
+return `📈 Sales Increase செய்ய 6 Tips:
+
+1. தினமும் Social Media-ல் Post செய்.
+2. WhatsApp Status பயன்படுத்திக்கொள்.
+3. Customer Reviews சேகரி.
+4. நல்ல Offers கொடு.
+5. பழைய Customers-ஐ Follow-up செய்.
+6. உன் Services-க்கு Demo உருவாக்கு.
+
+முக்கியம்: Customer Trust தான் நீண்டகால Business Growth-க்கு அடிப்படை.`;
+}
+
+if(q.includes("expense")||q.includes("saving")||q.includes("செலவு")){
+return `📉 Expense Saving Tips:
+
+1. தேவையற்ற செலவுகளை குறை.
+2. தினமும் செலவுகளை பதிவு செய்.
+3. Monthly Budget அமை.
+4. Supplier Prices ஒப்பிடு.
+5. Stock வீணாவதைத் தடு.
+6. ஒவ்வொரு மாதமும் Expense Report பாரு.
+
+உங்கள் பதிவு செய்யப்பட்ட Expenses: ${money(data.expenseTotal)}`;
+}
+
+if(q.includes("grow")||q.includes("growth")||q.includes("வளர்ச்சி")){
+return `🚀 Business Growth Plan:
+
+Step 1: ஒரு முக்கிய Service-ல் கவனம் செலுத்து.
+Step 2: Professional Website உருவாக்கு.
+Step 3: Social Media Marketing செய்.
+Step 4: Customer Feedback பெறு.
+Step 5: Quality Service வழங்கு.
+Step 6: வருமானத்தில் ஒரு பகுதியை மீண்டும் Business-ல் முதலீடு செய்.
+
+Consistency முக்கியம்!`;
+}
+
+if(q.includes("hello")||q.includes("hi")||q.includes("வணக்கம்")){
+return `வணக்கம்! 👋
+
+Bisuness Hub AI Assistant-க்கு வரவேற்கிறேன்.
+
+Business Ideas, Sales, Expenses, Profit அல்லது Marketing பற்றி கேளுங்கள். 😊`;
+}
+
+if(q.includes("help")||q.includes("உதவி")){
+return `நான் உதவக்கூடியவை:
+
+💡 Business Ideas
+📈 Sales Growth
+💰 Profit Calculation
+📉 Expense Saving
+📢 Marketing Suggestions
+📊 Saved Business Data
+
+உங்கள் கேள்வியை Tamil அல்லது English-ல் கேளுங்கள்.`;
+}
+
+return `உங்கள் கேள்வி கிடைத்தது! 😊
+
+இந்த Assistant தற்போது Demo Mode-ல் இயங்குகிறது. அதனால் முன்பே அமைக்கப்பட்ட Business Topics-க்கு மட்டுமே பதில் அளிக்கிறது.
+
+உங்கள் கேள்வியை இப்படி முயற்சி செய்யுங்கள்:
+
+• Give me business ideas
+• How to increase sales?
+• Calculate my profit
+• How to save expenses?
+• Show my business data
+
+Real AI API இணைத்தால் பலவிதமான கேள்விகளுக்கு பதில் அளிக்க முடியும்.`;
+}
+
+function money(value){
+return "Rs. "+Number(value||0).toLocaleString("en-LK",{
+minimumFractionDigits:2,maximumFractionDigits:2
+});
+}
+
+function sendMessage(){
+const input=document.getElementById("userInput");
+const question=input.value.trim();
+
+if(!question)return;
+
+addMessage(question,"user");
+input.value="";
+
+document.getElementById("typing").style.display="block";
+
+setTimeout(()=>{
+const answer=replyTo(question);
+document.getElementById("typing").style.display="none";
+addMessage(answer,"bot");
+},500);
+}
+
+function clearChat(){
+if(!confirm("Clear all chat history?"))return;
+
+chatHistory=[];
+localStorage.removeItem(CHAT_KEY);
+
+document.getElementById("chatBody").innerHTML="";
+addMessage("வணக்கம்! 👋 உங்கள் புதிய Chat தொடங்கலாம்.","bot");
+}
+
+document.getElementById("userInput").addEventListener("keydown",function(e){
+if(e.key==="Enter"&&!e.shiftKey){
+e.preventDefault();
+sendMessage();
+}
+});
+
+loadChat();
+</script>
+<script src="language.js"></script>
+</body>
+</html>

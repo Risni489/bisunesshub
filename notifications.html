@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications | Bisuness Hub</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#070b14;--panel:#101827;--border:#263449;
+--cyan:#22d3ee;--blue:#2563eb;--text:#f1f5f9;
+--muted:#94a3b8;--red:#fb7185;--green:#34d399;
+}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding:20px}
+.container{max-width:1050px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+h1{font-size:25px}h1 span{color:var(--cyan)}
+.subtitle{color:var(--muted);font-size:13px;margin-top:7px}
+button{padding:10px 14px;border:0;border-radius:9px;cursor:pointer;font-weight:bold}
+.primary{background:linear-gradient(120deg,var(--blue),var(--cyan));color:white}
+.secondary{background:#263449;color:white}
+.danger{background:#7f1d2d;color:white}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+.card,.panel{background:linear-gradient(145deg,var(--panel),#111e32);border:1px solid var(--border);border-radius:15px;padding:20px}
+.card p{color:var(--muted);font-size:13px;margin-bottom:12px}
+.card h2{font-size:25px;color:var(--cyan)}
+.panel{margin-bottom:20px}
+.panel h2{font-size:18px;margin-bottom:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}
+.tab{background:#17243a;color:white}
+.tab.active{background:var(--blue)}
+.notice{display:flex;align-items:flex-start;gap:14px;padding:17px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;background:#0b1423}
+.notice.unread{border-left:4px solid var(--cyan);background:#102038}
+.notice-icon{font-size:23px}
+.notice-content{flex:1;min-width:0}
+.notice-content h3{font-size:15px;margin-bottom:7px}
+.notice-content p{font-size:13px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.notice-content small{display:block;color:#64748b;margin-top:9px}
+.notice-actions{display:flex;gap:6px;flex-wrap:wrap}
+.notice-actions button{font-size:11px;padding:8px}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
+input,select,textarea{width:100%;padding:12px;background:#080f1d;border:1px solid var(--border);border-radius:9px;color:white;outline:none}
+textarea{min-height:80px;resize:vertical}
+.form-actions{margin-top:14px}
+@media(max-width:600px){body{padding:12px}.panel,.card{padding:15px}.notice{flex-wrap:wrap}.notice-actions{width:100%}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<div>
+<h1>Notifications <span>Center</span></h1>
+<p class="subtitle">Manage your business alerts and updates</p>
+</div>
+<button class="secondary" onclick="location.href='dashboard.html'">← Dashboard</button>
+</header>
+
+<section class="cards">
+<div class="card"><p>Total Notifications</p><h2 id="total">0</h2></div>
+<div class="card"><p>Unread</p><h2 id="unread">0</h2></div>
+<div class="card"><p>Read</p><h2 id="read">0</h2></div>
+</section>
+
+<section class="panel">
+<h2>＋ Create Notification</h2>
+<form id="notificationForm">
+<div class="form-grid">
+<div>
+<label>Notification Title *</label>
+<input id="title" required placeholder="Enter title">
+</div>
+<div>
+<label>Category</label>
+<select id="category">
+<option value="General">General</option>
+<option value="Order">Order Alert</option>
+<option value="Inventory">Low Stock Alert</option>
+<option value="Expense">Expense Alert</option>
+<option value="Important">Important</option>
+</select>
+</div>
+<div style="grid-column:1/-1">
+<label>Message *</label>
+<textarea id="message" required placeholder="Write notification message..."></textarea>
+</div>
+</div>
+<div class="form-actions">
+<button class="primary" type="submit">Create Notification</button>
+</div>
+</form>
+</section>
+
+<section class="panel">
+<h2>Notification History</h2>
+<div class="tabs">
+<button class="tab active" data-filter="all">All</button>
+<button class="tab" data-filter="unread">Unread</button>
+<button class="tab" data-filter="read">Read</button>
+</div>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px">
+<button class="secondary" onclick="markAllRead()">Mark All Read</button>
+<button class="danger" onclick="clearAll()">Clear All</button>
+</div>
+<div id="notificationList"></div>
+</section>
+
+</div>
+
+<script>
+const STORAGE_KEY="bisuness_hub_notifications";
+let notifications=[];
+let activeFilter="all";
+
+function load(){
+try{
+const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+notifications=Array.isArray(data)?data:[];
+}catch(e){notifications=[]}
+}
+
+function save(){
+localStorage.setItem(STORAGE_KEY,JSON.stringify(notifications));
+}
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+function icon(category){
+return {
+General:"🔔",Order:"📦",Inventory:"⚠️",
+Expense:"💰",Important:"🚨"
+}[category]||"🔔";
+}
+
+function updateStats(){
+document.getElementById("total").textContent=notifications.length;
+document.getElementById("unread").textContent=notifications.filter(n=>!n.read).length;
+document.getElementById("read").textContent=notifications.filter(n=>n.read).length;
+}
+
+function render(){
+const filtered=notifications.filter(n=>
+activeFilter==="all"||
+(activeFilter==="read"&&n.read)||
+(activeFilter==="unread"&&!n.read)
+);
+
+const list=document.getElementById("notificationList");
+
+if(!filtered.length){
+list.innerHTML='<div class="empty">🔔<br><br>No notifications found.</div>';
+}else{
+list.innerHTML=filtered.map(n=>`
+<div class="notice ${n.read?"":"unread"}">
+<div class="notice-icon">${icon(n.category)}</div>
+<div class="notice-content">
+<h3>${escapeHTML(n.title)}</h3>
+<p>${escapeHTML(n.message)}</p>
+<small>${escapeHTML(n.category)} • ${escapeHTML(n.time)}</small>
+</div>
+<div class="notice-actions">
+${n.read?"":`<button class="secondary" onclick="markRead('${n.id}')">Mark Read</button>`}
+<button class="danger" onclick="deleteNotification('${n.id}')">Delete</button>
+</div>
+</div>
+`).join("");
+}
+updateStats();
+}
+
+document.getElementById("notificationForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+notifications.unshift({
+id:String(Date.now())+Math.random().toString(16).slice(2),
+title:document.getElementById("title").value.trim(),
+category:document.getElementById("category").value,
+message:document.getElementById("message").value.trim(),
+time:new Date().toLocaleString(),
+read:false
+});
+
+save();
+this.reset();
+activeFilter="all";
+updateTabs();
+render();
+});
+
+function markRead(id){
+notifications=notifications.map(n=>n.id===id?{...n,read:true}:n);
+save();render();
+}
+
+function markAllRead(){
+notifications=notifications.map(n=>({...n,read:true}));
+save();render();
+}
+
+function deleteNotification(id){
+if(!confirm("Delete this notification?"))return;
+notifications=notifications.filter(n=>n.id!==id);
+save();render();
+}
+
+function clearAll(){
+if(!notifications.length)return alert("No notifications to clear.");
+if(!confirm("Delete all notifications permanently?"))return;
+notifications=[];
+save();render();
+}
+
+function updateTabs(){
+document.querySelectorAll(".tab").forEach(tab=>{
+tab.classList.toggle("active",tab.dataset.filter===activeFilter);
+});
+}
+
+document.querySelectorAll(".tab").forEach(tab=>{
+tab.addEventListener("click",()=>{
+activeFilter=tab.dataset.filter;
+updateTabs();
+render();
+});
+});
+
+load();
+render();
+</script>
+<script src="language.js"></script>
+</body>
+</html>

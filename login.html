@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+
+<title>Login | Bisuness Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+  background:
+    radial-gradient(circle at 15% 15%,#19365c,transparent 40%),
+    radial-gradient(circle at 90% 90%,#122a43,transparent 35%),
+    #080b14;
+  color: white;
+  font-family: 'DM Sans',sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 440px;
+  animation: fadeIn .8s ease;
+}
+
+.logo {
+  display: block;
+  text-align: center;
+  font-family: 'Space Grotesk',sans-serif;
+  font-size: 29px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.logo span {
+  color: #5b9dff;
+}
+
+.login-card {
+  padding: 38px;
+  background: linear-gradient(145deg,#142238,#0e1522);
+  border: 1px solid #293c58;
+  border-radius: 18px;
+  box-shadow: 0 25px 80px #0008;
+}
+
+.tag {
+  display: inline-block;
+  padding: 8px 13px;
+  border-radius: 30px;
+  background: #65d5e914;
+  color: #65d5e9;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+h1 {
+  font-family: 'Space Grotesk',sans-serif;
+  font-size: 36px;
+  margin-top: 22px;
+}
+
+.subtitle {
+  color: #929fb2;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 10px 0 30px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group > label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 9px;
+  color: #d5dfed;
+}
+
+input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #34445d;
+  background: #0b1422;
+  color: white;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  transition: .3s;
+}
+
+input:focus {
+  border-color: #5b9dff;
+  box-shadow: 0 0 0 3px #5b9dff20;
+}
+
+input::placeholder {
+  color: #687991;
+}
+
+.password-box {
+  position: relative;
+}
+
+.password-box input {
+  padding-right: 65px;
+}
+
+.show-password {
+  position: absolute;
+  right: 13px;
+  top: 16px;
+  font-size: 11px;
+  color: #65d5e9;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0 25px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #9aa9bd;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.remember input {
+  width: 15px;
+  height: 15px;
+  accent-color: #5b9dff;
+}
+
+.forgot {
+  font-size: 11px;
+  color: #65d5e9;
+  cursor: pointer;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(110deg,#5b9dff,#65d5e9);
+  color: #07111f;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.login-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px #378bff40;
+}
+
+.login-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.message {
+  display: none;
+  padding: 13px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.message.error {
+  display: block;
+  background: #ff45451a;
+  color: #ff8585;
+}
+
+.message.success {
+  display: block;
+  background: #39d99b18;
+  color: #65e1ae;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 27px 0;
+  color: #718097;
+  font-size: 11px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #34445d;
+}
+
+.register-text {
+  text-align: center;
+  font-size: 12px;
+  color: #9aa9bd;
+}
+
+.register-text a {
+  color: #65d5e9;
+  font-weight: 700;
+}
+
+.back-home {
+  display: block;
+  text-align: center;
+  margin-top: 25px;
+  font-size: 12px;
+  color: #929fb2;
+}
+
+.back-home:hover {
+  color: #65d5e9;
+}
+
+.security {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 10px;
+  color: #718097;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width:450px) {
+  .login-card {
+    padding: 27px 20px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="login-container">
+
+  <a href="index.html" class="logo">
+    Bisuness<span>Hub.</span>
+  </a>
+
+  <div class="login-card">
+
+    <span class="tag">WELCOME BACK</span>
+
+    <h1>Login Account.</h1>
+
+    <p class="subtitle">
+      Welcome back! Sign in to manage your business
+      and continue growing with us.
+    </p>
+
+    <div id="message" class="message"></div>
+
+    <form id="loginForm">
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+
+        <div class="password-box">
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+
+          <span class="show-password" id="showPassword">
+            SHOW
+          </span>
+        </div>
+      </div>
+
+      <div class="options">
+
+        <label class="remember">
+          <input type="checkbox" id="remember" checked>
+          Remember Me
+        </label>
+
+        <a href="#" class="forgot" id="forgotPassword">
+          Forgot Password?
+        </a>
+
+      </div>
+
+      <button type="submit" class="login-btn" id="loginBtn">
+        Login to Dashboard →
+      </button>
+
+    </form>
+
+    <div class="divider">OR</div>
+
+    <p class="register-text">
+      Don't have an account?
+      <a href="register.html">Create Account</a>
+    </p>
+
+  </div>
+
+  <a href="index.html" class="back-home">
+    ← Back to Home
+  </a>
+
+  <p class="security">
+    🔒 Secure Login Experience
+  </p>
+
+</main>
+
+<script type="module">
+
+import { auth } from "./firebase.js";
+
+import {
+  signInWithEmailAndPassword,
+  setPersistence,
+  browserLocalPersistence,
+  browserSessionPersistence,
+  sendPasswordResetEmail,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const loginForm = document.getElementById("loginForm");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const rememberInput = document.getElementById("remember");
+
+const loginBtn = document.getElementById("loginBtn");
+const message = document.getElementById("message");
+
+const showPassword = document.getElementById("showPassword");
+const forgotPassword = document.getElementById("forgotPassword");
+
+let loginInProgress = false;
+
+// Show message
+function showMessage(text, type) {
+  message.textContent = text;
+  message.className = "message " + type;
+}
+
+// Loading
+function setLoading(loading) {
+  loginBtn.disabled = loading;
+
+  loginBtn.textContent = loading
+    ? "Please wait..."
+    : "Login to Dashboard →";
+}
+
+// Show / Hide Password
+showPassword.addEventListener("click", () => {
+
+  if (passwordInput.type === "password") {
+    passwordInput.type = "text";
+    showPassword.textContent = "HIDE";
+  } else {
+    passwordInput.type = "password";
+    showPassword.textContent = "SHOW";
+  }
+
+});
+
+// Firebase Error Messages
+function getErrorMessage(error) {
+
+  switch (error.code) {
+
+    case "auth/invalid-email":
+      return "Please enter a valid email address.";
+
+    case "auth/invalid-credential":
+      return "Incorrect email or password.";
+
+    case "auth/user-disabled":
+      return "This account has been disabled.";
+
+    case "auth/too-many-requests":
+      return "Too many attempts. Please try again later.";
+
+    case "auth/network-request-failed":
+      return "Network error. Check your internet connection.";
+
+    case "auth/operation-not-allowed":
+      return "Email/Password login is not enabled in Firebase.";
+
+    default:
+      return "Login failed: " + error.message;
+  }
+
+}
+
+// Login
+loginForm.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
+
+  if (loginInProgress) return;
+
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if (!email || !password) {
+    showMessage("Please enter your email and password.", "error");
+    return;
+  }
+
+  loginInProgress = true;
+  setLoading(true);
+
+  try {
+
+    const persistence = rememberInput.checked
+      ? browserLocalPersistence
+      : browserSessionPersistence;
+
+    await setPersistence(auth, persistence);
+
+    await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    showMessage(
+      "Login successful! Redirecting to Dashboard...",
+      "success"
+    );
+
+    window.location.replace("dashboard.html");
+
+  } catch (error) {
+
+    showMessage(getErrorMessage(error), "error");
+
+    loginInProgress = false;
+    setLoading(false);
+
+  }
+
+});
+
+// Forgot Password
+forgotPassword.addEventListener("click", async (event) => {
+
+  event.preventDefault();
+
+  const email = emailInput.value.trim();
+
+  if (!email) {
+    showMessage(
+      "Please enter your email address first.",
+      "error"
+    );
+    return;
+  }
+
+  forgotPassword.style.pointerEvents = "none";
+
+  try {
+
+    await sendPasswordResetEmail(auth, email);
+
+    showMessage(
+      "If the account is eligible, a password reset email will be sent. Check your inbox.",
+      "success"
+    );
+
+  } catch (error) {
+
+    if (error.code === "auth/invalid-email") {
+      showMessage("Please enter a valid email.", "error");
+    } else if (error.code === "auth/network-request-failed") {
+      showMessage("Network error. Please try again.", "error");
+    } else {
+      showMessage(
+        "Unable to send reset email. Please try again.",
+        "error"
+      );
+    }
+
+  } finally {
+    forgotPassword.style.pointerEvents = "auto";
+  }
+
+});
+
+// Redirect if already logged in
+onAuthStateChanged(auth, (user) => {
+
+  if (user && !loginInProgress) {
+    window.location.replace("dashboard.html");
+  }
+
+});
+
+</script>
+
+<script src="language.js"></script>
+
+</body>
+</html>

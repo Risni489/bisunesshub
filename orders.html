@@ -1,0 +1,1140 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orders | Bisuness Hub</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #080d18;
+  color: white;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  background: #0d1525;
+  padding: 25px 18px;
+  border-right: 1px solid #1e293b;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #38bdf8;
+  margin-bottom: 40px;
+}
+
+.sidebar a {
+  display: block;
+  text-decoration: none;
+  color: #aab7ca;
+  padding: 14px;
+  border-radius: 9px;
+  margin-bottom: 8px;
+  transition: .3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #12304b;
+  color: #38bdf8;
+}
+
+.main {
+  flex: 1;
+  padding: 30px;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.topbar h1 {
+  font-size: 28px;
+}
+
+.topbar p {
+  color: #94a3b8;
+  margin-top: 7px;
+}
+
+.menu-btn {
+  display: none;
+  background: #17243a;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg,#0284c7,#06b6d4);
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px #0284c755;
+}
+
+.card {
+  background: #101a2c;
+  border: 1px solid #1e293b;
+  padding: 22px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat {
+  background: #101a2c;
+  border: 1px solid #1e293b;
+  padding: 22px;
+  border-radius: 14px;
+}
+
+.stat p {
+  color: #94a3b8;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.stat h2 {
+  color: #38bdf8;
+  font-size: 24px;
+}
+
+.section-title {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+.full {
+  grid-column: 1/-1;
+}
+
+label {
+  display: block;
+  color: #cbd5e1;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  background: #080f1e;
+  border: 1px solid #29374e;
+  border-radius: 8px;
+  color: white;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #38bdf8;
+}
+
+select option {
+  background: #101a2c;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.secondary-btn {
+  background: #24334a;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.toolbar input {
+  max-width: 320px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+th, td {
+  padding: 16px 12px;
+  text-align: left;
+  border-bottom: 1px solid #263449;
+  font-size: 14px;
+}
+
+th {
+  color: #38bdf8;
+  background: #0d1729;
+}
+
+td {
+  color: #cbd5e1;
+}
+
+.status {
+  display: inline-block;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.Pending {
+  background: #713f12;
+  color: #fde68a;
+}
+
+.Processing {
+  background: #164e63;
+  color: #a5f3fc;
+}
+
+.Completed {
+  background: #14532d;
+  color: #bbf7d0;
+}
+
+.Cancelled {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+
+.action-btn {
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  margin: 2px;
+  color: white;
+}
+
+.view-btn {
+  background: #164e63;
+}
+
+.edit-btn {
+  background: #1d4ed8;
+}
+
+.delete-btn {
+  background: #7f1d1d;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px;
+  color: #94a3b8;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: #101a2c;
+  border: 1px solid #263449;
+  padding: 25px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: appear .3s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.close-btn {
+  background: #29374e;
+  color: white;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 7px;
+}
+
+.detail {
+  padding: 12px 0;
+  border-bottom: 1px solid #263449;
+  color: #cbd5e1;
+}
+
+.detail strong {
+  color: #38bdf8;
+}
+
+@media(max-width:1000px) {
+  .stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:700px) {
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    bottom: 0;
+    z-index: 20;
+    transition: .3s;
+  }
+
+  .sidebar.show {
+    left: 0;
+  }
+
+  .main {
+    padding: 20px 14px;
+  }
+
+  .menu-btn {
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .topbar h1 {
+    font-size: 24px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat {
+    padding: 16px;
+  }
+
+  .stat h2 {
+    font-size: 19px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: auto;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .toolbar input {
+    max-width: 100%;
+  }
+}
+
+@media(max-width:380px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">⚡ Bisuness Hub</div>
+
+  <a href="dashboard.html">Dashboard</a>
+  <a href="products.html">Products</a>
+  <a href="orders.html" class="active">Orders</a>
+  <a href="customers.html">Customers</a>
+  <a href="analytics.html">Analytics</a>
+  <a href="staff.html">Staff</a>
+  <a href="inventory.html">Inventory</a>
+  <a href="billing.html">Billing</a>
+  <a href="settings.html">Settings</a>
+  <a href="index.html">Back to Website</a>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <div>
+    <button class="menu-btn" onclick="toggleMenu()">☰ Menu</button>
+    <h1>Orders Management</h1>
+    <p>Manage and track your business orders.</p>
+  </div>
+
+  <button class="primary-btn" onclick="openForm()">
+    + New Order
+  </button>
+</header>
+
+<section class="stats">
+
+  <div class="stat">
+    <p>Total Orders</p>
+    <h2 id="totalOrders">0</h2>
+  </div>
+
+  <div class="stat">
+    <p>Pending Orders</p>
+    <h2 id="pendingOrders">0</h2>
+  </div>
+
+  <div class="stat">
+    <p>Completed Orders</p>
+    <h2 id="completedOrders">0</h2>
+  </div>
+
+  <div class="stat">
+    <p>Total Revenue</p>
+    <h2 id="totalRevenue">LKR 0</h2>
+  </div>
+
+</section>
+
+<!-- ORDER FORM -->
+
+<section class="card" id="orderForm" style="display:none">
+
+<h2 class="section-title" id="formTitle">Create New Order</h2>
+
+<form id="form">
+
+<div class="form-grid">
+
+  <div class="field">
+    <label>Customer Name *</label>
+    <input id="customer" required placeholder="Customer name">
+  </div>
+
+  <div class="field">
+    <label>Phone Number *</label>
+    <input id="phone" type="tel" required placeholder="07XXXXXXXX">
+  </div>
+
+  <div class="field">
+    <label>Select Product *</label>
+    <select id="product" required>
+      <option value="">Select a product</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Quantity *</label>
+    <input id="quantity" type="number" min="1" step="1" value="1" required>
+  </div>
+
+  <div class="field">
+    <label>Unit Price (LKR)</label>
+    <input id="unitPrice" type="number" min="0" step="0.01" required>
+  </div>
+
+  <div class="field">
+    <label>Order Status</label>
+    <select id="status">
+      <option>Pending</option>
+      <option>Processing</option>
+      <option>Completed</option>
+      <option>Cancelled</option>
+    </select>
+  </div>
+
+  <div class="field full">
+    <label>Notes</label>
+    <textarea id="notes" placeholder="Additional order details..."></textarea>
+  </div>
+
+  <div class="field full">
+    <label>Total Amount (LKR)</label>
+    <h2 id="calculatedTotal" style="color:#38bdf8">
+      LKR 0
+    </h2>
+  </div>
+
+</div>
+
+<div class="form-actions">
+  <button class="primary-btn" type="submit" id="saveBtn">
+    Save Order
+  </button>
+
+  <button class="secondary-btn" type="button" onclick="closeForm()">
+    Cancel
+  </button>
+</div>
+
+</form>
+</section>
+
+<!-- ORDERS LIST -->
+
+<section class="card">
+
+<div class="toolbar">
+  <h2 class="section-title">All Orders</h2>
+
+  <input type="search" id="search"
+    placeholder="Search customer or order ID...">
+</div>
+
+<div class="field">
+  <select id="filter">
+    <option value="All">All Orders</option>
+    <option value="Pending">Pending</option>
+    <option value="Processing">Processing</option>
+    <option value="Completed">Completed</option>
+    <option value="Cancelled">Cancelled</option>
+  </select>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+  <th>Order ID</th>
+  <th>Customer</th>
+  <th>Product</th>
+  <th>Total</th>
+  <th>Status</th>
+  <th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="ordersList"></tbody>
+</table>
+</div>
+
+</section>
+
+</main>
+</div>
+
+<!-- DETAILS MODAL -->
+
+<div class="modal" id="detailsModal">
+  <div class="modal-content">
+
+    <div class="modal-head">
+      <h2>Order Details</h2>
+      <button class="close-btn" onclick="closeDetails()">✕</button>
+    </div>
+
+    <div id="detailsContent"></div>
+
+    <button class="primary-btn" style="margin-top:20px"
+      onclick="printInvoice()">
+      Print Invoice
+    </button>
+
+  </div>
+</div>
+
+<script>
+
+const ORDER_KEY = "bisuness_hub_orders";
+const PRODUCT_KEY = "bisuness_hub_products";
+
+let orders = [];
+let products = [];
+let editingId = null;
+let currentInvoice = null;
+
+const $ = id => document.getElementById(id);
+
+function loadData() {
+  try {
+    orders = JSON.parse(localStorage.getItem(ORDER_KEY)) || [];
+    products = JSON.parse(localStorage.getItem(PRODUCT_KEY)) || [];
+
+    if (!Array.isArray(orders)) orders = [];
+    if (!Array.isArray(products)) products = [];
+  } catch {
+    orders = [];
+    products = [];
+  }
+
+  loadProductOptions();
+  renderOrders();
+}
+
+function saveOrders() {
+  try {
+    localStorage.setItem(ORDER_KEY, JSON.stringify(orders));
+    return true;
+  } catch {
+    alert("Unable to save orders. Storage may be full.");
+    return false;
+  }
+}
+
+function toggleMenu() {
+  $("sidebar").classList.toggle("show");
+}
+
+function loadProductOptions(selected = "") {
+
+  $("product").innerHTML =
+    '<option value="">Select a product</option>';
+
+  products.forEach(p => {
+    const option = document.createElement("option");
+
+    option.value = p.id;
+    option.textContent = p.name + " - LKR " +
+      Number(p.price).toLocaleString("en-LK");
+
+    option.dataset.price = p.price;
+
+    if (String(p.id) === String(selected)) {
+      option.selected = true;
+    }
+
+    $("product").appendChild(option);
+  });
+}
+
+$("product").addEventListener("change", function() {
+
+  const option = this.selectedOptions[0];
+
+  if (option && option.dataset.price) {
+    $("unitPrice").value = option.dataset.price;
+  }
+
+  calculateTotal();
+});
+
+$("quantity").addEventListener("input", calculateTotal);
+$("unitPrice").addEventListener("input", calculateTotal);
+
+function calculateTotal() {
+
+  const quantity = Number($("quantity").value) || 0;
+  const price = Number($("unitPrice").value) || 0;
+
+  const total = quantity * price;
+
+  $("calculatedTotal").textContent =
+    "LKR " + total.toLocaleString("en-LK");
+}
+
+function openForm() {
+
+  resetForm();
+
+  $("orderForm").style.display = "block";
+
+  $("orderForm").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function closeForm() {
+  $("orderForm").style.display = "none";
+  resetForm();
+}
+
+function resetForm() {
+
+  $("form").reset();
+
+  editingId = null;
+
+  $("formTitle").textContent = "Create New Order";
+  $("saveBtn").textContent = "Save Order";
+
+  loadProductOptions();
+
+  $("quantity").value = 1;
+  $("calculatedTotal").textContent = "LKR 0";
+}
+
+$("form").addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const customer = $("customer").value.trim();
+  const phone = $("phone").value.trim();
+  const productId = $("product").value;
+  const quantity = Number($("quantity").value);
+  const price = Number($("unitPrice").value);
+  const status = $("status").value;
+  const notes = $("notes").value.trim();
+
+  const product = products.find(p =>
+    String(p.id) === String(productId)
+  );
+
+  if (!customer || !phone || !productId ||
+      !Number.isInteger(quantity) || quantity < 1 ||
+      !Number.isFinite(price) || price < 0 ||
+      !product) {
+
+    alert("Please enter valid order details.");
+    return;
+  }
+
+  const order = {
+
+    id: editingId || (
+      "ORD-" + Date.now()
+    ),
+
+    customer,
+    phone,
+    productId,
+    productName: product.name,
+    quantity,
+    price,
+    total: quantity * price,
+    status,
+    notes,
+
+    date: editingId
+      ? orders.find(o => o.id === editingId).date
+      : new Date().toISOString()
+  };
+
+  const oldOrders = [...orders];
+
+  if (editingId) {
+
+    orders = orders.map(o =>
+      o.id === editingId ? order : o
+    );
+
+  } else {
+
+    orders.unshift(order);
+
+  }
+
+  if (!saveOrders()) {
+    orders = oldOrders;
+    return;
+  }
+
+  alert(editingId ? "Order Updated!" : "Order Created!");
+
+  closeForm();
+  renderOrders();
+});
+
+function editOrder(id) {
+
+  const order = orders.find(o => o.id === id);
+
+  if (!order) return;
+
+  editingId = id;
+
+  $("customer").value = order.customer;
+  $("phone").value = order.phone;
+
+  loadProductOptions(order.productId);
+
+  $("quantity").value = order.quantity;
+  $("unitPrice").value = order.price;
+  $("status").value = order.status;
+  $("notes").value = order.notes || "";
+
+  $("formTitle").textContent = "Edit Order";
+  $("saveBtn").textContent = "Update Order";
+
+  $("orderForm").style.display = "block";
+
+  calculateTotal();
+
+  $("orderForm").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function deleteOrder(id) {
+
+  if (!confirm("Delete this order?")) return;
+
+  const oldOrders = [...orders];
+
+  orders = orders.filter(o => o.id !== id);
+
+  if (!saveOrders()) {
+    orders = oldOrders;
+    return;
+  }
+
+  renderOrders();
+}
+
+function renderOrders() {
+
+  const query = $("search").value.toLowerCase().trim();
+  const filter = $("filter").value;
+
+  const filtered = orders.filter(o => {
+
+    const matchesSearch =
+      o.customer.toLowerCase().includes(query) ||
+      o.id.toLowerCase().includes(query) ||
+      o.productName.toLowerCase().includes(query);
+
+    const matchesFilter =
+      filter === "All" || o.status === filter;
+
+    return matchesSearch && matchesFilter;
+
+  });
+
+  $("totalOrders").textContent = orders.length;
+
+  $("pendingOrders").textContent =
+    orders.filter(o => o.status === "Pending").length;
+
+  $("completedOrders").textContent =
+    orders.filter(o => o.status === "Completed").length;
+
+  const revenue = orders
+    .filter(o => o.status === "Completed")
+    .reduce((sum, o) => sum + Number(o.total), 0);
+
+  $("totalRevenue").textContent =
+    "LKR " + revenue.toLocaleString("en-LK");
+
+  const list = $("ordersList");
+
+  if (!filtered.length) {
+
+    list.innerHTML = `
+      <tr>
+        <td colspan="6" class="empty">
+          No Orders Found
+        </td>
+      </tr>
+    `;
+
+    return;
+  }
+
+  list.innerHTML = filtered.map(o => `
+
+    <tr>
+      <td>${escapeHTML(o.id)}</td>
+
+      <td>${escapeHTML(o.customer)}</td>
+
+      <td>${escapeHTML(o.productName)}</td>
+
+      <td>
+        LKR ${Number(o.total).toLocaleString("en-LK")}
+      </td>
+
+      <td>
+        <span class="status ${o.status}">
+          ${o.status}
+        </span>
+      </td>
+
+      <td>
+        <button class="action-btn view-btn"
+          onclick="viewOrder('${o.id}')">
+          View
+        </button>
+
+        <button class="action-btn edit-btn"
+          onclick="editOrder('${o.id}')">
+          Edit
+        </button>
+
+        <button class="action-btn delete-btn"
+          onclick="deleteOrder('${o.id}')">
+          Delete
+        </button>
+      </td>
+    </tr>
+
+  `).join("");
+}
+
+function viewOrder(id) {
+
+  const o = orders.find(item => item.id === id);
+
+  if (!o) return;
+
+  currentInvoice = o;
+
+  $("detailsContent").innerHTML = `
+
+    <div class="detail">
+      <strong>Order ID:</strong> ${escapeHTML(o.id)}
+    </div>
+
+    <div class="detail">
+      <strong>Customer:</strong> ${escapeHTML(o.customer)}
+    </div>
+
+    <div class="detail">
+      <strong>Phone:</strong> ${escapeHTML(o.phone)}
+    </div>
+
+    <div class="detail">
+      <strong>Product:</strong> ${escapeHTML(o.productName)}
+    </div>
+
+    <div class="detail">
+      <strong>Quantity:</strong> ${o.quantity}
+    </div>
+
+    <div class="detail">
+      <strong>Unit Price:</strong>
+      LKR ${Number(o.price).toLocaleString("en-LK")}
+    </div>
+
+    <div class="detail">
+      <strong>Total:</strong>
+      LKR ${Number(o.total).toLocaleString("en-LK")}
+    </div>
+
+    <div class="detail">
+      <strong>Status:</strong> ${escapeHTML(o.status)}
+    </div>
+
+    <div class="detail">
+      <strong>Date:</strong>
+      ${new Date(o.date).toLocaleString()}
+    </div>
+
+    <div class="detail">
+      <strong>Notes:</strong>
+      ${escapeHTML(o.notes || "No notes")}
+    </div>
+
+  `;
+
+  $("detailsModal").classList.add("show");
+}
+
+function closeDetails() {
+  $("detailsModal").classList.remove("show");
+}
+
+function printInvoice() {
+
+  if (!currentInvoice) return;
+
+  const o = currentInvoice;
+
+  const win = window.open("", "_blank");
+
+  if (!win) {
+    alert("Please allow pop-ups to print the invoice.");
+    return;
+  }
+
+  win.document.write(`
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+    <title>Invoice ${escapeHTML(o.id)}</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        padding: 35px;
+        color: #111;
+      }
+
+      h1 { color: #0284c7; }
+
+      .line {
+        border-bottom: 1px solid #ddd;
+        padding: 12px 0;
+      }
+
+      .total {
+        font-size: 22px;
+        font-weight: bold;
+        margin-top: 25px;
+      }
+
+      @media print {
+        button { display:none; }
+      }
+    </style>
+    </head>
+
+    <body>
+
+      <h1>Bisuness Hub</h1>
+      <h2>ORDER INVOICE</h2>
+
+      <div class="line">
+        Invoice: ${escapeHTML(o.id)}
+      </div>
+
+      <div class="line">
+        Date: ${new Date(o.date).toLocaleDateString()}
+      </div>
+
+      <div class="line">
+        Customer: ${escapeHTML(o.customer)}
+      </div>
+
+      <div class="line">
+        Phone: ${escapeHTML(o.phone)}
+      </div>
+
+      <div class="line">
+        Product: ${escapeHTML(o.productName)}
+      </div>
+
+      <div class="line">
+        Quantity: ${o.quantity}
+      </div>
+
+      <div class="line">
+        Unit Price: LKR ${Number(o.price).toLocaleString("en-LK")}
+      </div>
+
+      <div class="line">
+        Status: ${escapeHTML(o.status)}
+      </div>
+
+      <div class="total">
+        Total: LKR ${Number(o.total).toLocaleString("en-LK")}
+      </div>
+
+      <p style="margin-top:40px">
+        Thank you for your business!
+      </p>
+
+      <button onclick="window.print()">
+        Print / Save as PDF
+      </button>
+
+    </body>
+    </html>
+
+  `);
+
+  win.document.close();
+}
+
+function escapeHTML(value) {
+
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+
+}
+
+$("search").addEventListener("input", renderOrders);
+$("filter").addEventListener("change", renderOrders);
+
+loadData();
+
+</script>
+<script src="language.js"></script>
+</body>
+</html>

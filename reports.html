@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reports | Bisuness Hub</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#070b14;--panel:#101827;--border:#263449;--cyan:#22d3ee;--blue:#2563eb;--text:#f1f5f9;--muted:#94a3b8;--green:#34d399;--red:#fb7185}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding:20px}
+.container{max-width:1150px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+h1{font-size:25px}h1 span{color:var(--cyan)}
+.subtitle{color:var(--muted);font-size:13px;margin-top:7px}
+button{padding:11px 16px;border:0;border-radius:9px;cursor:pointer;font-weight:bold}
+.primary{background:linear-gradient(120deg,var(--blue),var(--cyan));color:white}
+.secondary{background:#263449;color:white}
+.panel,.card{background:linear-gradient(145deg,var(--panel),#111e32);border:1px solid var(--border);border-radius:15px;padding:20px}
+.panel{margin-bottom:20px}
+.panel h2{font-size:18px;margin-bottom:18px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
+input,select{width:100%;padding:12px;background:#080f1d;border:1px solid var(--border);border-radius:9px;color:white}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin-bottom:20px}
+.card p{font-size:13px;color:var(--muted);margin-bottom:12px}
+.card h2{font-size:23px;color:var(--cyan)}
+.card small{color:var(--muted)}
+.green{color:var(--green)!important}.red{color:var(--red)!important}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:13px;text-align:left;border-bottom:1px solid var(--border);font-size:13px}
+th{color:var(--cyan)}td{color:#dbeafe}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:15px}
+@media(max-width:600px){body{padding:12px}.panel{padding:15px}}
+@media print{
+body{background:white;color:#111;padding:0}
+header button,.filters,.actions,.note{display:none!important}
+.panel,.card{background:white!important;color:#111!important;border:1px solid #ddd}
+.card p,.card small,td{color:#333!important}
+.card h2,th{color:#111!important}
+.cards{grid-template-columns:repeat(2,1fr)}
+table{min-width:0}
+th,td{font-size:11px;padding:8px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<div>
+<h1>Business <span>Reports</span></h1>
+<p class="subtitle">Sales, expenses and financial reports</p>
+</div>
+<div class="actions">
+<button class="secondary" onclick="location.href='dashboard.html'">← Dashboard</button>
+<button class="primary" onclick="downloadPDF()">Download PDF</button>
+</div>
+</header>
+
+<section class="panel">
+<h2>Report Filters</h2>
+<div class="filters">
+<div>
+<label>Report Type</label>
+<select id="reportType">
+<option value="all">All Reports</option>
+<option value="sales">Sales Only</option>
+<option value="expenses">Expenses Only</option>
+</select>
+</div>
+<div>
+<label>From Date</label>
+<input type="date" id="fromDate">
+</div>
+<div>
+<label>To Date</label>
+<input type="date" id="toDate">
+</div>
+</div>
+<div class="actions">
+<button class="primary" onclick="generateReport()">Generate Report</button>
+<button class="secondary" onclick="resetFilters()">Reset</button>
+</div>
+</section>
+
+<div id="printArea">
+<h2 style="margin-bottom:15px">Financial Summary</h2>
+
+<section class="cards">
+<div class="card">
+<p>Total Sales</p>
+<h2 id="salesTotal">Rs. 0.00</h2>
+<small>Recorded orders</small>
+</div>
+<div class="card">
+<p>Total Expenses</p>
+<h2 id="expenseTotal">Rs. 0.00</h2>
+<small>Recorded expenses</small>
+</div>
+<div class="card">
+<p>Estimated Profit / Loss</p>
+<h2 id="profitTotal">Rs. 0.00</h2>
+<small>Sales minus expenses</small>
+</div>
+<div class="card">
+<p>Total Records</p>
+<h2 id="recordTotal">0</h2>
+<small>Orders and expenses</small>
+</div>
+</section>
+
+<section class="panel">
+<h2>Sales Report</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Amount</th></tr></thead>
+<tbody id="salesRows"></tbody>
+</table>
+</div>
+<p id="salesEmpty" class="empty">No sales records.</p>
+</section>
+
+<section class="panel">
+<h2>Expense Report</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Date</th><th>Title</th><th>Category</th><th>Payment</th><th>Amount</th></tr></thead>
+<tbody id="expenseRows"></tbody>
+</table>
+</div>
+<p id="expenseEmpty" class="empty">No expense records.</p>
+</section>
+</div>
+
+<p class="note">Reports are generated from this browser's LocalStorage. Use Download PDF to open the print dialog, then select Save as PDF. Verify your source records before using this as an official financial statement.</p>
+
+</div>
+
+<script>
+const ORDER_KEY="bisuness_hub_orders";
+const EXPENSE_KEY="bisuness_hub_expenses";
+
+let allOrders=[];
+let allExpenses=[];
+let visibleOrders=[];
+let visibleExpenses=[];
+
+function read(key){
+try{
+const value=JSON.parse(localStorage.getItem(key)||"[]");
+return Array.isArray(value)?value:[];
+}catch(e){return []}
+}
+
+function amount(item){
+for(const key of ["total","totalAmount","grandTotal","amount","price","finalTotal"]){
+if(item[key]!==undefined && item[key]!==null && item[key]!==""){
+const n=Number(item[key]);
+if(Number.isFinite(n))return n;
+}
+}
+return 0;
+}
+
+function dateOf(item){
+const value=item.date||item.orderDate||item.createdAt||item.created||"";
+if(!value)return "";
+const d=new Date(value);
+return Number.isNaN(d.getTime())?"":d.toISOString().slice(0,10);
+}
+
+function money(value){
+return "Rs. "+Number(value||0).toLocaleString("en-LK",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+function cancelled(item){
+const status=String(item.status||"").toLowerCase();
+return status.includes("cancel")||status.includes("reject");
+}
+
+function safe(value){
+return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function generateReport(){
+const type=document.getElementById("reportType").value;
+const from=document.getElementById("fromDate").value;
+const to=document.getElementById("toDate").value;
+
+if(from&&to&&from>to){
+alert("From Date cannot be after To Date.");
+return;
+}
+
+visibleOrders=allOrders.filter(o=>{
+const d=dateOf(o);
+return !cancelled(o)&&(type==="all"||type==="sales")&&d&&(!from||d>=from)&&(!to||d<=to);
+});
+
+visibleExpenses=allExpenses.filter(e=>{
+const d=dateOf(e);
+return (type==="all"||type==="expenses")&&d&&(!from||d>=from)&&(!to||d<=to);
+});
+
+const sales=visibleOrders.reduce((s,o)=>s+amount(o),0);
+const expenses=visibleExpenses.reduce((s,e)=>s+amount(e),0);
+const profit=sales-expenses;
+
+document.getElementById("salesTotal").textContent=money(sales);
+document.getElementById("expenseTotal").textContent=money(expenses);
+document.getElementById("profitTotal").textContent=money(profit);
+document.getElementById("profitTotal").className=profit>=0?"green":"red";
+document.getElementById("recordTotal").textContent=visibleOrders.length+visibleExpenses.length;
+
+document.getElementById("salesRows").innerHTML=visibleOrders.map(o=>`
+<tr>
+<td>${safe(o.id||o.orderId||o.invoiceNumber||"—")}</td>
+<td>${safe(o.customer||o.customerName||o.name||"Customer")}</td>
+<td>${safe(dateOf(o))}</td>
+<td>${money(amount(o))}</td>
+</tr>`).join("");
+
+document.getElementById("expenseRows").innerHTML=visibleExpenses.map(e=>`
+<tr>
+<td>${safe(dateOf(e))}</td>
+<td>${safe(e.title||"Expense")}</td>
+<td>${safe(e.category||"Other")}</td>
+<td>${safe(e.payment||"—")}</td>
+<td>${money(amount(e))}</td>
+</tr>`).join("");
+
+document.getElementById("salesEmpty").style.display=visibleOrders.length?"none":"block";
+document.getElementById("expenseEmpty").style.display=visibleExpenses.length?"none":"block";
+}
+
+function resetFilters(){
+document.getElementById("reportType").value="all";
+document.getElementById("fromDate").value="";
+document.getElementById("toDate").value="";
+generateReport();
+}
+
+function downloadPDF(){
+window.print();
+}
+
+allOrders=read(ORDER_KEY);
+allExpenses=read(EXPENSE_KEY);
+generateReport();
+</script>
+<script src="language.js"></script>
+</body>
+</html>

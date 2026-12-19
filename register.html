@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b14">
+
+  <title>Create Account | Bisuness Hub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 15% 10%, #19365c 0%, transparent 40%),
+        #080b14;
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      padding: 35px 15px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .topbar {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: #5b9dff;
+    }
+
+    .back {
+      color: #9aa9bd;
+      font-size: 13px;
+    }
+
+    .register-container {
+      max-width: 510px;
+      margin: 55px auto;
+      animation: appear .8s ease;
+    }
+
+    .register-card {
+      padding: 38px;
+      background: linear-gradient(145deg, #142238, #0e1522);
+      border: 1px solid #293c58;
+      border-radius: 18px;
+      box-shadow: 0 25px 80px #0008;
+    }
+
+    .tag {
+      display: inline-block;
+      color: #65d5e9;
+      background: #65d5e914;
+      padding: 8px 13px;
+      border-radius: 30px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 35px;
+      margin-top: 20px;
+    }
+
+    .subtitle {
+      color: #929fb2;
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 10px 0 28px;
+    }
+
+    .form-group {
+      margin-bottom: 19px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: #d5dfed;
+      margin-bottom: 9px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #34445d;
+      background: #0b1422;
+      color: white;
+      outline: none;
+      font-size: 13px;
+      font-family: inherit;
+      transition: .3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #5b9dff;
+      box-shadow: 0 0 0 3px #5b9dff20;
+    }
+
+    input::placeholder {
+      color: #687991;
+    }
+
+    select option {
+      background: #111a29;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .password-box {
+      position: relative;
+    }
+
+    .password-box input {
+      padding-right: 65px;
+    }
+
+    .show-password {
+      position: absolute;
+      right: 13px;
+      top: 14px;
+      color: #65d5e9;
+      cursor: pointer;
+      font-size: 11px;
+    }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 22px 0;
+      color: #9aa9bd;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .terms input {
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      accent-color: #5b9dff;
+    }
+
+    .terms a {
+      color: #65d5e9;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(110deg, #5b9dff, #65d5e9);
+      color: #07111f;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px #378bff40;
+    }
+
+    .submit-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 25px 0;
+      color: #718097;
+      font-size: 11px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #34445d;
+    }
+
+    .login-text {
+      text-align: center;
+      color: #9aa9bd;
+      font-size: 12px;
+    }
+
+    .login-text a {
+      color: #65d5e9;
+      font-weight: 700;
+    }
+
+    .security {
+      text-align: center;
+      color: #718097;
+      font-size: 10px;
+      margin-top: 23px;
+    }
+
+    .message {
+      display: none;
+      padding: 13px;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .message.error {
+      display: block;
+      background: #ff45451a;
+      color: #ff8585;
+    }
+
+    .message.success {
+      display: block;
+      background: #39d99b18;
+      color: #65e1ae;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width:500px) {
+      .register-container {
+        margin-top: 35px;
+      }
+
+      .register-card {
+        padding: 25px 19px;
+      }
+
+      h1 {
+        font-size: 29px;
+      }
+
+      .two-column {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="logo">
+      Bisuness<span>Hub.</span>
+    </a>
+
+    <a href="index.html" class="back">
+      ← Back to Home
+    </a>
+  </header>
+
+  <main class="register-container">
+
+    <div class="register-card">
+
+      <span class="tag">JOIN OUR PLATFORM</span>
+
+      <h1>Create Account.</h1>
+
+      <p class="subtitle">
+        Start your digital business journey with Bisuness Hub.
+        Create your account and get ready to grow.
+      </p>
+
+      <div id="message" class="message"></div>
+
+      <form id="registerForm">
+
+        <div class="form-group">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname"
+            placeholder="Enter your full name"
+            autocomplete="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="business">Business Name</label>
+          <input type="text" id="business"
+            placeholder="Enter your business name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email"
+            placeholder="example@email.com"
+            autocomplete="email" required>
+        </div>
+
+        <div class="two-column">
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone"
+              placeholder="07XXXXXXXX"
+              pattern="[0-9+ ]{9,15}" required>
+          </div>
+
+          <div class="form-group">
+            <label for="country">Country</label>
+            <select id="country" required>
+              <option value="Sri Lanka">Sri Lanka</option>
+              <option value="India">India</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="form-group">
+          <label for="plan">Select Business Plan</label>
+          <select id="plan" required>
+            <option value="starter">Starter - Rs. 2,500/month</option>
+            <option value="standard">Standard - Rs. 4,000/month</option>
+            <option value="premium">Premium - Rs. 6,000/month</option>
+            <option value="business-pro">Business Pro - Rs. 10,000/month</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-box">
+            <input type="password" id="password"
+              placeholder="Minimum 8 characters"
+              minlength="8"
+              autocomplete="new-password" required>
+            <span class="show-password"
+              data-target="password">SHOW</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="password-box">
+            <input type="password" id="confirmPassword"
+              placeholder="Enter password again"
+              minlength="8"
+              autocomplete="new-password" required>
+            <span class="show-password"
+              data-target="confirmPassword">SHOW</span>
+          </div>
+        </div>
+
+        <label class="terms">
+          <input type="checkbox" id="terms" required>
+          <span>
+            I agree to the
+            <a href="#terms">Terms & Conditions</a>
+            and Privacy Policy.
+          </span>
+        </label>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          Create My Account →
+        </button>
+
+      </form>
+
+      <div class="divider">OR</div>
+
+      <p class="login-text">
+        Already have an account?
+        <a href="login.html">Login Now</a>
+      </p>
+
+      <p class="security">
+        🔒 Your information is protected during transmission.
+      </p>
+
+    </div>
+
+  </main>
+
+  <script type="module">
+
+    import { auth, db } from "./firebase.js";
+
+    import {
+      createUserWithEmailAndPassword,
+      updateProfile,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    import {
+      doc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+
+    const form = document.getElementById("registerForm");
+    const message = document.getElementById("message");
+    const plan = document.getElementById("plan");
+    const submitBtn = document.getElementById("submitBtn");
+
+
+    // Show message
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message " + type;
+    }
+
+
+    // Selected plan from URL
+    const params = new URLSearchParams(window.location.search);
+    const selectedPlan = params.get("plan");
+
+    if (
+      selectedPlan &&
+      [...plan.options].some(option => option.value === selectedPlan)
+    ) {
+      plan.value = selectedPlan;
+    }
+
+
+    // Show / Hide Password
+    document.querySelectorAll(".show-password").forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        const field = document.getElementById(button.dataset.target);
+
+        if (field.type === "password") {
+          field.type = "text";
+          button.textContent = "HIDE";
+        } else {
+          field.type = "password";
+          button.textContent = "SHOW";
+        }
+
+      });
+
+    });
+
+
+    // Firebase Registration
+    form.addEventListener("submit", async function(event) {
+
+      event.preventDefault();
+
+      const fullname = document.getElementById("fullname").value.trim();
+      const business = document.getElementById("business").value.trim();
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const phone = document.getElementById("phone").value.trim();
+      const country = document.getElementById("country").value;
+      const selectedBusinessPlan = plan.value;
+
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+
+      message.className = "message";
+      message.textContent = "";
+
+
+      if (password !== confirmPassword) {
+        showMessage("Passwords do not match. Please try again.", "error");
+        return;
+      }
+
+      if (password.length < 8) {
+        showMessage("Password must contain at least 8 characters.", "error");
+        return;
+      }
+
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Creating Account...";
+
+
+      try {
+
+        // Create Firebase Authentication Account
+        const userCredential = await createUserWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
+
+        const user = userCredential.user;
+
+
+        // Save user's display name
+        await updateProfile(user, {
+          displayName: fullname
+        });
+
+
+        // Save user profile in Firestore
+        try {
+
+          await setDoc(doc(db, "users", user.uid), {
+
+            uid: user.uid,
+            fullname: fullname,
+            businessName: business,
+            email: email,
+            phone: phone,
+            country: country,
+            plan: selectedBusinessPlan,
+            createdAt: serverTimestamp()
+
+          });
+
+
+        } catch (databaseError) {
+
+          console.error("Firestore Profile Error:", databaseError);
+
+          // Authentication account already exists.
+          // Sign out because profile creation failed.
+          try {
+            await signOut(auth);
+          } catch (signOutError) {
+            console.error(signOutError);
+          }
+
+          showMessage(
+            "Your account was created, but your profile could not be saved to Firestore. Please check Firestore Security Rules before trying again. You can still log in with this email and password.",
+            "error"
+          );
+
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Create My Account →";
+
+          return;
+        }
+
+
+        showMessage(
+          "Account created successfully! Redirecting to Dashboard...",
+          "success"
+        );
+
+        submitBtn.textContent = "Account Created!";
+
+        setTimeout(() => {
+          window.location.href = "dashboard.html";
+        }, 1500);
+
+
+      } catch (error) {
+
+        console.error("Registration Error:", error);
+
+        let errorMessage = "Registration failed. Please try again.";
+
+        switch (error.code) {
+
+          case "auth/email-already-in-use":
+            errorMessage = "This email is already registered. Please login.";
+            break;
+
+          case "auth/invalid-email":
+            errorMessage = "Please enter a valid email address.";
+            break;
+
+          case "auth/weak-password":
+            errorMessage = "Please use a stronger password.";
+            break;
+
+          case "auth/operation-not-allowed":
+            errorMessage = "Email/Password Authentication is not enabled in Firebase.";
+            break;
+
+          case "auth/network-request-failed":
+            errorMessage = "Network error. Please check your internet connection.";
+            break;
+
+          case "auth/too-many-requests":
+            errorMessage = "Too many attempts. Please try again later.";
+            break;
+
+        }
+
+        showMessage(errorMessage, "error");
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Create My Account →";
+
+      }
+
+    });
+
+  </script>
+
+  <script src="language.js"></script>
+
+</body>
+</html>

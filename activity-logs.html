@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activity Logs | Bisuness Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#080d18;
+    color:#fff;
+    padding:18px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.header h1{
+    font-size:25px;
+}
+
+.header span{
+    color:#22d3ee;
+}
+
+.back{
+    text-decoration:none;
+    color:#22d3ee;
+    border:1px solid #22d3ee;
+    padding:10px 15px;
+    border-radius:9px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:14px;
+    margin-bottom:22px;
+}
+
+.stat{
+    background:#111b2e;
+    border:1px solid #263750;
+    padding:18px;
+    border-radius:13px;
+}
+
+.stat p{
+    color:#94a3b8;
+    font-size:13px;
+}
+
+.stat h2{
+    color:#22d3ee;
+    font-size:27px;
+    margin-top:8px;
+}
+
+.card{
+    background:#111b2e;
+    border:1px solid #263750;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.card h2{
+    color:#22d3ee;
+    font-size:19px;
+    margin-bottom:18px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:14px;
+}
+
+label{
+    display:block;
+    margin:12px 0 7px;
+    color:#cbd5e1;
+    font-size:13px;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    background:#080d18;
+    color:white;
+    border:1px solid #334155;
+    border-radius:9px;
+    outline:none;
+}
+
+input:focus,select:focus,textarea:focus{
+    border-color:#22d3ee;
+}
+
+textarea{
+    min-height:80px;
+    resize:vertical;
+}
+
+.btn{
+    border:0;
+    padding:11px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    margin:8px 5px 0 0;
+}
+
+.primary{
+    background:#06b6d4;
+    color:#001018;
+}
+
+.secondary{
+    background:#334155;
+    color:#fff;
+}
+
+.success{
+    background:#16a34a;
+    color:#fff;
+}
+
+.danger{
+    background:#dc2626;
+    color:#fff;
+}
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    min-width:750px;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:14px 12px;
+    text-align:left;
+    border-bottom:1px solid #263750;
+    font-size:13px;
+}
+
+th{
+    color:#22d3ee;
+}
+
+.tag{
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:11px;
+    background:#164e63;
+    color:#67e8f9;
+}
+
+.note{
+    color:#94a3b8;
+    font-size:12px;
+    line-height:1.6;
+    margin-top:12px;
+}
+
+@media(max-width:500px){
+    body{padding:12px}
+    .card{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>📋 Activity <span>Logs</span></h1>
+        <a href="dashboard.html" class="back">← Dashboard</a>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="stats">
+
+        <div class="stat">
+            <p>Total Activities</p>
+            <h2 id="totalLogs">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Today Activities</p>
+            <h2 id="todayLogs">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Login Activities</p>
+            <h2 id="loginLogs">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Data Changes</p>
+            <h2 id="changeLogs">0</h2>
+        </div>
+
+    </div>
+
+
+    <!-- ADD ACTIVITY -->
+    <div class="card">
+
+        <h2>➕ Add Activity Record</h2>
+
+        <div class="grid">
+
+            <div>
+                <label>User Name</label>
+                <input id="logUser" placeholder="Enter user name">
+            </div>
+
+            <div>
+                <label>Activity Type</label>
+                <select id="logType">
+                    <option value="Login">Login</option>
+                    <option value="Logout">Logout</option>
+                    <option value="Create">Create</option>
+                    <option value="Update">Update</option>
+                    <option value="Delete">Delete</option>
+                    <option value="Payment">Payment</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Module</label>
+                <select id="logModule">
+                    <option>Dashboard</option>
+                    <option>Products</option>
+                    <option>Orders</option>
+                    <option>Customers</option>
+                    <option>Inventory</option>
+                    <option>Billing</option>
+                    <option>Expenses</option>
+                    <option>Settings</option>
+                    <option>Users</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+        </div>
+
+        <label>Activity Description</label>
+        <textarea id="logDescription" placeholder="Describe the activity..."></textarea>
+
+        <button class="btn primary" onclick="addLog()">
+            Save Activity
+        </button>
+
+    </div>
+
+
+    <!-- FILTER -->
+    <div class="card">
+
+        <h2>🔍 Search & Filter</h2>
+
+        <div class="grid">
+
+            <div>
+                <label>Search</label>
+                <input id="searchLog" placeholder="Search user or description..." oninput="renderLogs()">
+            </div>
+
+            <div>
+                <label>Activity Type</label>
+                <select id="filterType" onchange="renderLogs()">
+                    <option value="All">All Activities</option>
+                    <option value="Login">Login</option>
+                    <option value="Logout">Logout</option>
+                    <option value="Create">Create</option>
+                    <option value="Update">Update</option>
+                    <option value="Delete">Delete</option>
+                    <option value="Payment">Payment</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Module</label>
+                <select id="filterModule" onchange="renderLogs()">
+                    <option value="All">All Modules</option>
+                    <option>Dashboard</option>
+                    <option>Products</option>
+                    <option>Orders</option>
+                    <option>Customers</option>
+                    <option>Inventory</option>
+                    <option>Billing</option>
+                    <option>Expenses</option>
+                    <option>Settings</option>
+                    <option>Users</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ACTIVITY TABLE -->
+    <div class="card">
+
+        <h2>📜 Activity History</h2>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Activity</th>
+                        <th>Module</th>
+                        <th>Description</th>
+                        <th>Date & Time</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="logTable"></tbody>
+
+            </table>
+
+        </div>
+
+        <p class="note" id="emptyMessage"></p>
+
+        <button class="btn success" onclick="exportCSV()">
+            ⬇ Export CSV
+        </button>
+
+        <button class="btn danger" onclick="clearLogs()">
+            Delete All Logs
+        </button>
+
+    </div>
+
+    <p class="note">
+        Demo mode: Records are stored in this browser's LocalStorage.
+        These logs are manually entered and are not a secure audit trail.
+    </p>
+
+</div>
+
+
+<script src="language.js"></script>
+
+<script>
+
+const LOG_KEY = "bisuness_hub_activity_logs";
+
+let logs = [];
+
+
+// LOAD LOGS
+function loadLogs(){
+
+    try{
+
+        logs = JSON.parse(localStorage.getItem(LOG_KEY)) || [];
+
+        if(!Array.isArray(logs)){
+            logs = [];
+        }
+
+    }catch(error){
+
+        logs = [];
+
+    }
+
+    renderLogs();
+
+}
+
+
+// SAVE LOGS
+function storeLogs(){
+
+    localStorage.setItem(
+        LOG_KEY,
+        JSON.stringify(logs)
+    );
+
+    renderLogs();
+
+}
+
+
+// ADD LOG
+function addLog(){
+
+    const user = document.getElementById("logUser").value.trim();
+
+    const type = document.getElementById("logType").value;
+
+    const module = document.getElementById("logModule").value;
+
+    const description = document.getElementById("logDescription").value.trim();
+
+
+    if(!user || !description){
+
+        alert("Please enter user name and description!");
+
+        return;
+
+    }
+
+
+    logs.unshift({
+
+        id:Date.now().toString(),
+
+        user,
+        type,
+        module,
+        description,
+
+        date:new Date().toISOString()
+
+    });
+
+
+    storeLogs();
+
+    document.getElementById("logUser").value = "";
+
+    document.getElementById("logDescription").value = "";
+
+    alert("Activity saved successfully!");
+
+}
+
+
+// RENDER LOGS
+function renderLogs(){
+
+    const table = document.getElementById("logTable");
+
+    const search = document.getElementById("searchLog").value.toLowerCase();
+
+    const typeFilter = document.getElementById("filterType").value;
+
+    const moduleFilter = document.getElementById("filterModule").value;
+
+
+    const filtered = logs.filter(log => {
+
+        const matchesSearch =
+            log.user.toLowerCase().includes(search) ||
+            log.description.toLowerCase().includes(search);
+
+        const matchesType =
+            typeFilter === "All" || log.type === typeFilter;
+
+        const matchesModule =
+            moduleFilter === "All" || log.module === moduleFilter;
+
+        return matchesSearch && matchesType && matchesModule;
+
+    });
+
+
+    table.innerHTML = "";
+
+
+    filtered.forEach(log => {
+
+        const row = document.createElement("tr");
+
+        function addCell(value){
+
+            const td = document.createElement("td");
+
+            td.textContent = value || "-";
+
+            row.appendChild(td);
+
+        }
+
+        addCell(log.user);
+        addCell(log.type);
+        addCell(log.module);
+        addCell(log.description);
+
+        addCell(new Date(log.date).toLocaleString());
+
+
+        const action = document.createElement("td");
+
+        const btn = document.createElement("button");
+
+        btn.className = "btn danger";
+
+        btn.textContent = "Delete";
+
+        btn.onclick = () => deleteLog(log.id);
+
+        action.appendChild(btn);
+
+        row.appendChild(action);
+
+        table.appendChild(row);
+
+    });
+
+
+    document.getElementById("emptyMessage").textContent =
+        filtered.length === 0 ? "No activity records found." : "";
+
+
+    updateStats();
+
+}
+
+
+// UPDATE STATISTICS
+function updateStats(){
+
+    const today = new Date().toDateString();
+
+    document.getElementById("totalLogs").textContent = logs.length;
+
+    document.getElementById("todayLogs").textContent =
+        logs.filter(log =>
+            new Date(log.date).toDateString() === today
+        ).length;
+
+    document.getElementById("loginLogs").textContent =
+        logs.filter(log =>
+            log.type === "Login" || log.type === "Logout"
+        ).length;
+
+    document.getElementById("changeLogs").textContent =
+        logs.filter(log =>
+            ["Create","Update","Delete"].includes(log.type)
+        ).length;
+
+}
+
+
+// DELETE SINGLE LOG
+function deleteLog(id){
+
+    if(!confirm("Delete this activity record?")){
+        return;
+    }
+
+    logs = logs.filter(log => log.id !== id);
+
+    storeLogs();
+
+}
+
+
+// EXPORT CSV
+function exportCSV(){
+
+    if(logs.length === 0){
+
+        alert("No logs to export!");
+
+        return;
+
+    }
+
+    const headers = [
+        "User",
+        "Activity",
+        "Module",
+        "Description",
+        "Date"
+    ];
+
+    const rows = logs.map(log => [
+        log.user,
+        log.type,
+        log.module,
+        log.description,
+        log.date
+    ]);
+
+    function escapeCSV(value){
+
+        return '"' +
+            String(value ?? "").replace(/"/g,'""') +
+            '"';
+
+    }
+
+    const csv = [
+        headers,
+        ...rows
+    ].map(row =>
+        row.map(escapeCSV).join(",")
+    ).join("\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csv],
+        {type:"text/csv;charset=utf-8;"}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = "bisuness-hub-activity-logs.csv";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+// CLEAR ALL LOGS
+function clearLogs(){
+
+    if(!confirm("Are you sure you want to delete all activity logs?")){
+        return;
+    }
+
+    logs = [];
+
+    storeLogs();
+
+    alert("All activity logs deleted!");
+
+}
+
+
+// INITIALIZE
+loadLogs();
+
+</script>
+
+</body>
+</html>

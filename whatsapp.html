@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Manager | Bisuness Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#080d18;
+    color:#fff;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.header h1{
+    font-size:26px;
+}
+
+.header h1 span{
+    color:#22d3ee;
+}
+
+.back-btn{
+    text-decoration:none;
+    color:#22d3ee;
+    border:1px solid #22d3ee;
+    padding:10px 16px;
+    border-radius:10px;
+}
+
+.card{
+    background:#111b2e;
+    border:1px solid #243550;
+    border-radius:16px;
+    padding:22px;
+    margin-bottom:20px;
+    box-shadow:0 8px 25px #0005;
+    animation:fadeIn .5s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(15px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.card h2{
+    color:#22d3ee;
+    font-size:19px;
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    margin:14px 0 8px;
+    color:#cbd5e1;
+    font-size:14px;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:13px;
+    background:#080d18;
+    border:1px solid #334155;
+    border-radius:9px;
+    color:white;
+    outline:none;
+    font-size:15px;
+}
+
+input:focus,select:focus,textarea:focus{
+    border-color:#22d3ee;
+    box-shadow:0 0 8px #22d3ee40;
+}
+
+.phone-row{
+    display:grid;
+    grid-template-columns:130px 1fr;
+    gap:10px;
+}
+
+.preview-number{
+    margin-top:12px;
+    padding:12px;
+    background:#082c2b;
+    color:#4ade80;
+    border-radius:9px;
+    font-size:14px;
+    word-break:break-all;
+}
+
+.btn{
+    border:none;
+    padding:13px 18px;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:14px;
+    transition:.3s;
+    margin-top:12px;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.15);
+}
+
+.primary{
+    background:#06b6d4;
+    color:#001018;
+}
+
+.whatsapp{
+    background:#25D366;
+    color:#062b16;
+}
+
+.secondary{
+    background:#26364e;
+    color:#fff;
+}
+
+.danger{
+    background:#dc2626;
+    color:white;
+}
+
+.button-group{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+textarea{
+    min-height:130px;
+    resize:vertical;
+    line-height:1.6;
+}
+
+.message-preview{
+    background:#071f1d;
+    border:1px solid #166534;
+    padding:18px;
+    border-radius:12px;
+    white-space:pre-wrap;
+    line-height:1.7;
+    min-height:120px;
+    margin-top:12px;
+    color:#dcfce7;
+    word-break:break-word;
+}
+
+.template-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+}
+
+.template{
+    background:#17243a;
+    border:1px solid #334155;
+    border-radius:10px;
+    padding:15px;
+    color:white;
+    cursor:pointer;
+    text-align:center;
+    transition:.3s;
+}
+
+.template:hover{
+    border-color:#22d3ee;
+    background:#123044;
+}
+
+.template span{
+    display:block;
+    font-size:25px;
+    margin-bottom:8px;
+}
+
+.note{
+    color:#94a3b8;
+    font-size:12px;
+    margin-top:8px;
+    line-height:1.5;
+}
+
+.status{
+    color:#4ade80;
+    margin-top:12px;
+    font-size:13px;
+}
+
+@media(max-width:500px){
+    body{padding:13px}
+    .card{padding:16px}
+    .header h1{font-size:22px}
+    .phone-row{grid-template-columns:110px 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>💬 WhatsApp <span>Manager</span></h1>
+        <a href="dashboard.html" class="back-btn">← Dashboard</a>
+    </div>
+
+    <!-- PHONE NUMBER -->
+    <div class="card">
+
+        <h2>📱 Customer WhatsApp Number</h2>
+
+        <label>Country Code</label>
+
+        <div class="phone-row">
+
+            <select id="countryCode">
+                <option value="94" selected>Sri Lanka +94</option>
+                <option value="91">India +91</option>
+                <option value="971">UAE +971</option>
+                <option value="966">Saudi Arabia +966</option>
+                <option value="974">Qatar +974</option>
+                <option value="965">Kuwait +965</option>
+                <option value="968">Oman +968</option>
+                <option value="44">UK +44</option>
+                <option value="1">USA +1</option>
+                <option value="61">Australia +61</option>
+            </select>
+
+            <input
+                type="tel"
+                id="phone"
+                placeholder="77 123 4567"
+                maxlength="15"
+            >
+
+        </div>
+
+        <div class="preview-number" id="phonePreview">
+            WhatsApp Number: +94
+        </div>
+
+        <p class="note">
+            Enter the local mobile number. Example: 0771234567.
+            The starting 0 will be removed automatically.
+        </p>
+
+    </div>
+
+    <!-- CUSTOMER DETAILS -->
+    <div class="card">
+
+        <h2>👤 Customer Details</h2>
+
+        <label>Customer Name</label>
+        <input type="text" id="customerName" placeholder="Enter customer name">
+
+        <label>Order ID</label>
+        <input type="text" id="orderId" placeholder="Example: ORD001">
+
+        <label>Amount (LKR)</label>
+        <input type="number" id="amount" placeholder="Enter amount">
+
+    </div>
+
+    <!-- MESSAGE TEMPLATES -->
+    <div class="card">
+
+        <h2>📩 Message Templates</h2>
+
+        <div class="template-grid">
+
+            <button class="template" onclick="useTemplate('welcome')">
+                <span>👋</span>
+                Welcome
+            </button>
+
+            <button class="template" onclick="useTemplate('order')">
+                <span>📦</span>
+                Order Confirmation
+            </button>
+
+            <button class="template" onclick="useTemplate('payment')">
+                <span>💳</span>
+                Payment Reminder
+            </button>
+
+            <button class="template" onclick="useTemplate('delivery')">
+                <span>🚚</span>
+                Delivery Update
+            </button>
+
+            <button class="template" onclick="useTemplate('thankyou')">
+                <span>❤️</span>
+                Thank You
+            </button>
+
+            <button class="template" onclick="useTemplate('custom')">
+                <span>✍️</span>
+                Custom Message
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- MESSAGE EDITOR -->
+    <div class="card">
+
+        <h2>✍️ Message Editor</h2>
+
+        <label>Message Type</label>
+
+        <select id="messageType" onchange="generateMessage()">
+            <option value="welcome">Welcome Message</option>
+            <option value="order">Order Confirmation</option>
+            <option value="payment">Payment Reminder</option>
+            <option value="delivery">Delivery Update</option>
+            <option value="thankyou">Thank You</option>
+            <option value="custom">Custom Message</option>
+        </select>
+
+        <label>Your Message</label>
+
+        <textarea id="message" placeholder="Type your WhatsApp message here..."></textarea>
+
+        <div class="button-group">
+            <button class="btn primary" onclick="updatePreview()">
+                Update Preview
+            </button>
+
+            <button class="btn secondary" onclick="copyMessage()">
+                📋 Copy Message
+            </button>
+        </div>
+
+        <h2 style="margin-top:25px;">👁️ Message Preview</h2>
+
+        <div class="message-preview" id="messagePreview">
+            Your message preview will appear here...
+        </div>
+
+        <div class="button-group">
+
+            <button class="btn whatsapp" onclick="openChat()">
+                🟢 Open WhatsApp
+            </button>
+
+            <button class="btn danger" onclick="clearForm()">
+                Clear All
+            </button>
+
+        </div>
+
+        <p class="note">
+            WhatsApp will open with your prepared message.
+            You must press Send inside WhatsApp to send it.
+        </p>
+
+        <p class="status" id="status"></p>
+
+    </div>
+
+</div>
+
+<script>
+
+// GET ELEMENTS
+const phoneInput = document.getElementById("phone");
+const countryCode = document.getElementById("countryCode");
+const messageInput = document.getElementById("message");
+
+
+// PHONE NUMBER FORMAT
+function getPhone(){
+
+    let phone = phoneInput.value.replace(/\D/g,"");
+
+    // Remove starting zero
+    if(phone.startsWith("0")){
+        phone = phone.substring(1);
+    }
+
+    if(phone.length < 7 || phone.length > 12){
+        return null;
+    }
+
+    return countryCode.value + phone;
+}
+
+
+// PHONE NUMBER PREVIEW
+function updatePhonePreview(){
+
+    const phone = getPhone();
+
+    if(phone){
+        document.getElementById("phonePreview").innerText =
+        "WhatsApp Number: +" + phone;
+    }else{
+        document.getElementById("phonePreview").innerText =
+        "WhatsApp Number: +" + countryCode.value + " (Enter valid number)";
+    }
+
+}
+
+phoneInput.addEventListener("input",updatePhonePreview);
+countryCode.addEventListener("change",updatePhonePreview);
+
+
+// GET CUSTOMER DETAILS
+function getCustomer(){
+
+    return document.getElementById("customerName").value.trim() || "Customer";
+
+}
+
+function getOrder(){
+
+    return document.getElementById("orderId").value.trim() || "Not Provided";
+
+}
+
+function getAmount(){
+
+    return document.getElementById("amount").value.trim() || "0";
+
+}
+
+
+// MESSAGE TEMPLATES
+const templates = {
+
+    welcome:
+`Hello {name}! 👋
+
+Welcome to our business.
+
+Thank you for contacting us. We are happy to help you.
+
+Thank you! ❤️`,
+
+    order:
+`Hello {name}! 👋
+
+Your order has been confirmed successfully.
+
+Order ID: {order}
+Amount: LKR {amount}
+
+Thank you for choosing us! ❤️`,
+
+    payment:
+`Hello {name}! 👋
+
+This is a friendly reminder regarding your payment.
+
+Order ID: {order}
+Amount: LKR {amount}
+
+Please complete your payment.
+
+Thank you!`,
+
+    delivery:
+`Hello {name}! 🚚
+
+Your order is being prepared for delivery.
+
+Order ID: {order}
+
+Thank you for your patience! ❤️`,
+
+    thankyou:
+`Hello {name}! ❤️
+
+Thank you for choosing our business.
+
+We really appreciate your support.
+
+Hope to serve you again! 😊`,
+
+    custom:""
+
+};
+
+
+// GENERATE MESSAGE
+function generateMessage(){
+
+    const type = document.getElementById("messageType").value;
+
+    let msg = templates[type] || "";
+
+    msg = msg
+    .replaceAll("{name}",getCustomer())
+    .replaceAll("{order}",getOrder())
+    .replaceAll("{amount}",getAmount());
+
+    messageInput.value = msg;
+
+    updatePreview();
+
+}
+
+
+// SELECT TEMPLATE
+function useTemplate(type){
+
+    document.getElementById("messageType").value = type;
+
+    generateMessage();
+
+}
+
+
+// UPDATE MESSAGE PREVIEW
+function updatePreview(){
+
+    const message = messageInput.value.trim();
+
+    document.getElementById("messagePreview").innerText =
+    message || "Your message preview will appear here...";
+
+}
+
+
+// AUTO UPDATE CUSTOMER DETAILS
+document.getElementById("customerName").addEventListener("input",function(){
+
+    if(document.getElementById("messageType").value !== "custom"){
+        generateMessage();
+    }
+
+});
+
+document.getElementById("orderId").addEventListener("input",function(){
+
+    if(document.getElementById("messageType").value !== "custom"){
+        generateMessage();
+    }
+
+});
+
+document.getElementById("amount").addEventListener("input",function(){
+
+    if(document.getElementById("messageType").value !== "custom"){
+        generateMessage();
+    }
+
+});
+
+
+// COPY MESSAGE
+async function copyMessage(){
+
+    const message = messageInput.value.trim();
+
+    if(!message){
+        alert("Please enter a message first!");
+        return;
+    }
+
+    try{
+
+        await navigator.clipboard.writeText(message);
+
+        document.getElementById("status").innerText =
+        "✅ Message copied successfully!";
+
+    }catch(error){
+
+        messageInput.select();
+        document.execCommand("copy");
+
+        document.getElementById("status").innerText =
+        "✅ Message copied!";
+
+    }
+
+}
+
+
+// OPEN WHATSAPP
+function openChat(){
+
+    const phone = getPhone();
+
+    if(!phone){
+        alert("Please enter a valid phone number!");
+        phoneInput.focus();
+        return;
+    }
+
+    const message = messageInput.value.trim();
+
+    if(!message){
+        alert("Please enter a message first!");
+        return;
+    }
+
+    const url =
+    "https://wa.me/" + phone +
+    "?text=" + encodeURIComponent(message);
+
+    window.open(url,"_blank");
+
+    document.getElementById("status").innerText =
+    "WhatsApp opened successfully. Press Send to send the message.";
+
+}
+
+
+// CLEAR FORM
+function clearForm(){
+
+    if(!confirm("Are you sure you want to clear all details?")){
+        return;
+    }
+
+    document.getElementById("customerName").value = "";
+    document.getElementById("orderId").value = "";
+    document.getElementById("amount").value = "";
+    document.getElementById("phone").value = "";
+
+    document.getElementById("messageType").value = "welcome";
+
+    document.getElementById("status").innerText = "";
+
+    updatePhonePreview();
+    generateMessage();
+
+}
+
+
+// INITIAL LOAD
+generateMessage();
+updatePhonePreview();
+
+</script>
+<script src="language.js"></script>
+</body>
+</html>

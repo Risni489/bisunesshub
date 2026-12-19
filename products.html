@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products | Bisuness Hub</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #080d18;
+  color: #fff;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  background: #0d1525;
+  padding: 25px 18px;
+  border-right: 1px solid #1e293b;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #38bdf8;
+  margin-bottom: 40px;
+}
+
+.sidebar a {
+  display: block;
+  text-decoration: none;
+  color: #aab7ca;
+  padding: 14px;
+  border-radius: 9px;
+  margin-bottom: 8px;
+  transition: .3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #12304b;
+  color: #38bdf8;
+}
+
+.main {
+  flex: 1;
+  padding: 30px;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 15px;
+}
+
+.topbar h1 {
+  font-size: 28px;
+}
+
+.topbar p {
+  color: #94a3b8;
+  margin-top: 7px;
+}
+
+.menu-btn {
+  display: none;
+  background: #17243a;
+  color: white;
+  border: 0;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.card {
+  background: #101a2c;
+  border: 1px solid #1e293b;
+  padding: 22px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat {
+  background: #101a2c;
+  padding: 22px;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+}
+
+.stat p {
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+.stat h2 {
+  color: #38bdf8;
+  font-size: 25px;
+}
+
+.section-title {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #29374e;
+  border-radius: 8px;
+  background: #080f1e;
+  color: white;
+  outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #38bdf8;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg,#0284c7,#06b6d4);
+  border: none;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px #0284c755;
+}
+
+.secondary-btn {
+  background: #24334a;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 7px;
+}
+
+.delete-btn {
+  background: #7f1d1d;
+  color: #fecaca;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.edit-btn {
+  background: #164e63;
+  color: #a5f3fc;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.preview {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: none;
+  margin-top: 12px;
+  border: 1px solid #38bdf8;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.toolbar input {
+  max-width: 350px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.product {
+  background: #101a2c;
+  border: 1px solid #24334a;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  border-color: #38bdf8;
+}
+
+.product img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  background: #17243a;
+}
+
+.product-info {
+  padding: 16px;
+}
+
+.product-info h3 {
+  margin-bottom: 9px;
+}
+
+.product-info p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.price {
+  color: #38bdf8;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  flex: 1;
+}
+
+.empty {
+  text-align: center;
+  padding: 45px 10px;
+  color: #94a3b8;
+  grid-column: 1 / -1;
+}
+
+@media(max-width: 950px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 700px) {
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    bottom: 0;
+    z-index: 10;
+    transition: .3s;
+  }
+
+  .sidebar.show {
+    left: 0;
+  }
+
+  .main {
+    padding: 20px 14px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .toolbar input {
+    max-width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">⚡ Bisuness Hub</div>
+
+  <a href="dashboard.html">Dashboard</a>
+  <a href="products.html" class="active">Products</a>
+  <a href="orders.html">Orders</a>
+  <a href="customers.html">Customers</a>
+  <a href="analytics.html">Analytics</a>
+  <a href="staff.html">Staff</a>
+  <a href="inventory.html">Inventory</a>
+  <a href="billing.html">Billing</a>
+  <a href="settings.html">Settings</a>
+  <a href="index.html">Back to Website</a>
+</aside>
+
+<main class="main">
+
+  <header class="topbar">
+    <div>
+      <button class="menu-btn" onclick="toggleMenu()">☰ Menu</button>
+      <h1>Products</h1>
+      <p>Manage your business products.</p>
+    </div>
+    <button class="primary-btn"
+      onclick="document.getElementById('productForm').scrollIntoView({behavior:'smooth'})">
+      + Add Product
+    </button>
+  </header>
+
+  <section class="stats">
+    <div class="stat">
+      <p>Total Products</p>
+      <h2 id="totalProducts">0</h2>
+    </div>
+    <div class="stat">
+      <p>Total Stock</p>
+      <h2 id="totalStock">0</h2>
+    </div>
+    <div class="stat">
+      <p>Product Categories</p>
+      <h2 id="totalCategories">0</h2>
+    </div>
+  </section>
+
+  <section class="card" id="productForm">
+    <h2 class="section-title" id="formTitle">Add New Product</h2>
+
+    <form id="form">
+      <div class="form-grid">
+
+        <div class="field">
+          <label>Product Name *</label>
+          <input id="name" type="text"
+            placeholder="Enter product name" required>
+        </div>
+
+        <div class="field">
+          <label>Price (LKR) *</label>
+          <input id="price" type="number"
+            min="0.01" step="0.01"
+            placeholder="2500" required>
+        </div>
+
+        <div class="field">
+          <label>Category *</label>
+          <input id="category" type="text"
+            placeholder="Electronics, Fashion..." required>
+        </div>
+
+        <div class="field">
+          <label>Stock Quantity *</label>
+          <input id="stock" type="number"
+            min="0" step="1"
+            placeholder="10" required>
+        </div>
+
+        <div class="field full">
+          <label>Product Description</label>
+          <textarea id="description"
+            placeholder="Describe your product..."></textarea>
+        </div>
+
+        <div class="field full">
+          <label>Product Image</label>
+          <input id="image" type="file"
+            accept="image/*">
+          <img id="preview" class="preview" alt="Image preview">
+        </div>
+
+      </div>
+
+      <button type="submit" class="primary-btn" id="submitBtn">
+        Save Product
+      </button>
+
+      <button type="button" class="secondary-btn"
+        onclick="resetForm()">Clear</button>
+
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="toolbar">
+      <h2 class="section-title">All Products</h2>
+      <input type="search" id="search"
+        placeholder="Search products...">
+    </div>
+
+    <div class="products" id="productsList"></div>
+  </section>
+
+</main>
+</div>
+
+<script>
+const STORAGE_KEY = "bisuness_hub_products";
+
+let products = [];
+let editingId = null;
+let selectedImage = "";
+
+const $ = id => document.getElementById(id);
+
+function loadProducts() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    products = saved ? JSON.parse(saved) : [];
+
+    if (!Array.isArray(products)) products = [];
+  } catch {
+    products = [];
+  }
+
+  renderProducts();
+}
+
+function saveProducts() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+    return true;
+  } catch {
+    alert("Storage is full. Try a smaller image.");
+    return false;
+  }
+}
+
+function toggleMenu() {
+  $("sidebar").classList.toggle("show");
+}
+
+$("image").addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    this.value = "";
+    return;
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    alert("Image must be smaller than 2 MB.");
+    this.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    selectedImage = e.target.result;
+    $("preview").src = selectedImage;
+    $("preview").style.display = "block";
+  };
+
+  reader.readAsDataURL(file);
+});
+
+$("form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = $("name").value.trim();
+  const price = Number($("price").value);
+  const category = $("category").value.trim();
+  const stock = Number($("stock").value);
+  const description = $("description").value.trim();
+
+  if (!name || !category || !Number.isFinite(price) ||
+      price <= 0 || !Number.isInteger(stock) || stock < 0) {
+    alert("Please enter valid product details.");
+    return;
+  }
+
+  const product = {
+    id: editingId || Date.now().toString(),
+    name,
+    price,
+    category,
+    stock,
+    description,
+    image: selectedImage
+  };
+
+  const oldProducts = [...products];
+
+  if (editingId) {
+    products = products.map(p =>
+      p.id === editingId ? product : p
+    );
+  } else {
+    products.unshift(product);
+  }
+
+  if (!saveProducts()) {
+    products = oldProducts;
+    return;
+  }
+
+  alert(editingId ? "Product updated!" : "Product added!");
+
+  resetForm();
+  renderProducts();
+});
+
+function editProduct(id) {
+  const p = products.find(item => item.id === id);
+  if (!p) return;
+
+  editingId = id;
+
+  $("name").value = p.name;
+  $("price").value = p.price;
+  $("category").value = p.category;
+  $("stock").value = p.stock;
+  $("description").value = p.description || "";
+
+  selectedImage = p.image || "";
+
+  $("preview").style.display = selectedImage ? "block" : "none";
+  $("preview").src = selectedImage;
+
+  $("formTitle").textContent = "Edit Product";
+  $("submitBtn").textContent = "Update Product";
+
+  $("productForm").scrollIntoView({behavior:"smooth"});
+}
+
+function deleteProduct(id) {
+  if (!confirm("Are you sure you want to delete this product?")) return;
+
+  const oldProducts = [...products];
+
+  products = products.filter(p => p.id !== id);
+
+  if (!saveProducts()) {
+    products = oldProducts;
+    return;
+  }
+
+  renderProducts();
+}
+
+function resetForm() {
+  $("form").reset();
+
+  editingId = null;
+  selectedImage = "";
+
+  $("preview").src = "";
+  $("preview").style.display = "none";
+
+  $("formTitle").textContent = "Add New Product";
+  $("submitBtn").textContent = "Save Product";
+}
+
+function renderProducts() {
+  const query = $("search").value.toLowerCase().trim();
+
+  const filtered = products.filter(p =>
+    p.name.toLowerCase().includes(query) ||
+    p.category.toLowerCase().includes(query)
+  );
+
+  $("totalProducts").textContent = products.length;
+
+  $("totalStock").textContent = products.reduce(
+    (sum, p) => sum + p.stock, 0
+  );
+
+  $("totalCategories").textContent =
+    new Set(products.map(p => p.category.toLowerCase())).size;
+
+  const list = $("productsList");
+
+  if (!filtered.length) {
+    list.innerHTML = `
+      <div class="empty">
+        <h3>No Products Found</h3>
+        <p>Add your first product to get started.</p>
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = filtered.map(p => `
+    <article class="product">
+      <img src="${p.image || ""}"
+        alt="Product"
+        style="${p.image ? "" : "display:none"}">
+
+      <div class="product-info">
+        <h3>${escapeHTML(p.name)}</h3>
+        <p>${escapeHTML(p.category)}</p>
+        <p>Stock: ${p.stock}</p>
+        <p>${escapeHTML(p.description || "")}</p>
+
+        <div class="price">
+          LKR ${p.price.toLocaleString("en-LK")}
+        </div>
+
+        <div class="actions">
+          <button class="edit-btn"
+            onclick="editProduct('${p.id}')">
+            Edit
+          </button>
+
+          <button class="delete-btn"
+            onclick="deleteProduct('${p.id}')">
+            Delete
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+$("search").addEventListener("input", renderProducts);
+
+loadProducts();
+</script>
+<script src="language.js"></script>
+</body>
+</html>
